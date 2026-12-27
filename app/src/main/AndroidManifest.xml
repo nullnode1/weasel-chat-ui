@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.weasel.studio24" android:versionCode="17" android:versionName="1.0">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+ <uses-permission android:name="com.termux.permission.RUN_COMMAND"/>
+ <queries><package android:name="com.termux"/><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent><intent><action android:name="android.speech.RecognitionService"/></intent></queries>
+ <application android:label="WeaselUI" android:allowBackup="false" android:icon="@drawable/logo" android:theme="@style/Night" android:networkSecurityConfig="@xml/network">
+ <activity android:name="app.weasel.Main" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden">
+ <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+ </activity>
+ <service android:name="app.weasel.ProjectService" android:foregroundServiceType="dataSync" android:exported="false"/>
+ <receiver android:name="app.weasel.RunResult" android:exported="false"/></application>
+</manifest>

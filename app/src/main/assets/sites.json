@@ -1,0 +1,2343 @@
+[
+  {
+    "_comment": "1337x torrent arama modülü / 1337x torrent search module",
+    "name": "1337x",
+    "domain": "1337x.to",
+    "engine": "site",
+    "search": "https://1337x.to/search/{q}/1/",
+    "tags": [],
+    "url_patterns": {
+      "search": "https://1337x.to/search/{q}/1/"
+    },
+    "_file": "1337x.json"
+  },
+  {
+    "name": "Akakce",
+    "domain": "akakce.com",
+    "engine": "site",
+    "search": "https://www.akakce.com/arama/?q={q}",
+    "tags": [
+      "shopping",
+      "price_compare",
+      "tr"
+    ],
+    "notes": "Turkish price-comparison engine (aggregates n11/Trendyol/Hepsiburada/Amazon sellers). Product CARDS are loaded with JavaScript, so read them with open_browser_session + session_read (Playwright), not read_page.",
+    "url_patterns": {
+      "search": "https://www.akakce.com/arama/?q={q}",
+      "category": "https://www.akakce.com/{category}.html",
+      "category_with_filters": "https://www.akakce.com/{category}.html/{brand_id},{min_price}-{max_price}tl",
+      "category_sorted": "https://www.akakce.com/{category}.html?sort={sort}",
+      "category_filters_sorted": "https://www.akakce.com/{category}.html/{brand_id},{min_price}-{max_price}tl?sort={sort}",
+      "product": "https://www.akakce.com/{category}/en-ucuz-{slug}-fiyati,{product_id}.html"
+    },
+    "examples": {
+      "samsung_phones_under_50000": "https://www.akakce.com/cep-telefonu.html/139593,1150-50000tl",
+      "samsung_phones_under_50000_sorted": "https://www.akakce.com/cep-telefonu.html/139593,1150-50000tl?sort=1"
+    },
+    "known_categories": {
+      "cep-telefonu": "Cell phones",
+      "tablet": "Tablets",
+      "bilgisayar": "Computers",
+      "televizyon": "TVs",
+      "kulaklik": "Headphones"
+    },
+    "known_brand_ids": {
+      "samsung": "139593",
+      "apple": "1150",
+      "xiaomi": "9546",
+      "huawei": "7368",
+      "oppo": "23170"
+    },
+    "sort_values": {
+      "1": "price ascending (cheapest first)",
+      "2": "price descending"
+    },
+    "warnings": [
+      "The {brand_id},{min_price}-{max_price}tl path segment is a FILTER: leave max_price empty for no upper limit (e.g. /139593,1150-tl).",
+      "Sellers list is inside the product page; the category page only shows one lowest price per model.",
+      "Discount / coupon ('sepette') prices are NOT visible in the text layer - never claim a checkout price.",
+      "Category page shows ~30 cards first; the rest needs pagination."
+    ],
+    "_file": "akakce.json"
+  },
+  {
+    "name": "Al Jazeera",
+    "domain": "aljazeera.com",
+    "engine": "site",
+    "search": "https://www.aljazeera.com/search/{q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.aljazeera.com/search/{q}"
+    },
+    "_file": "al_jazeera.json"
+  },
+  {
+    "name": "AliExpress",
+    "domain": "aliexpress.com",
+    "engine": "site",
+    "search": "https://www.aliexpress.com/wholesale?SearchText={q}",
+    "tags": [
+      "shopping"
+    ],
+    "url_patterns": {
+      "search": "https://www.aliexpress.com/wholesale?SearchText={q}",
+      "search_sorted": "https://www.aliexpress.com/w/wholesale-{q}.html?SortType={sort}"
+    },
+    "_file": "aliexpress.json"
+  },
+  {
+    "name": "Amazon",
+    "domain": "amazon.com",
+    "engine": "site",
+    "search": "https://www.amazon.com/s?k={q}",
+    "tags": [
+      "shopping"
+    ],
+    "url_patterns": {
+      "search": "https://www.amazon.com/s?k={q}",
+      "search_sorted": "https://www.amazon.com/s?k={q}&s={sort}",
+      "search_price_range": "https://www.amazon.com/s?k={q}&low-price={min_price}&high-price={max_price}",
+      "product": "https://www.amazon.com/dp/{asin}"
+    },
+    "_file": "amazon.json"
+  },
+  {
+    "name": "AP News",
+    "domain": "apnews.com",
+    "engine": "site",
+    "search": "https://apnews.com/search?q={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://apnews.com/search?q={q}"
+    },
+    "_file": "ap_news.json"
+  },
+  {
+    "name": "Arch Linux Forums",
+    "domain": "bbs.archlinux.org",
+    "engine": "site",
+    "search": "https://bbs.archlinux.org/search.php?action=search&keywords={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://bbs.archlinux.org/search.php?action=search&keywords={q}"
+    },
+    "_file": "arch_linux_forums.json"
+  },
+  {
+    "name": "Ars Technica",
+    "domain": "arstechnica.com",
+    "engine": "site",
+    "search": "https://arstechnica.com/search/?q={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://arstechnica.com/search/?q={q}"
+    },
+    "_file": "ars_technica.json"
+  },
+  {
+    "name": "arXiv",
+    "domain": "arxiv.org",
+    "engine": "site",
+    "search": "https://arxiv.org/search/?query={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://arxiv.org/search/?query={q}",
+      "search_sorted": "https://arxiv.org/search/?query={q}&searchtype=all&order={sort}",
+      "abstract": "https://arxiv.org/abs/{id}"
+    },
+    "_file": "arxiv.json"
+  },
+  {
+    "name": "Ask Ubuntu",
+    "domain": "askubuntu.com",
+    "engine": "site",
+    "search": "https://askubuntu.com/search?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://askubuntu.com/search?q={q}"
+    },
+    "_file": "askubuntu.json"
+  },
+  {
+    "name": "Bandcamp",
+    "domain": "bandcamp.com",
+    "engine": "site",
+    "search": "https://bandcamp.com/search?q={q}",
+    "profile": "https://bandcamp.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://bandcamp.com/search?q={q}",
+      "profile": "https://bandcamp.com/{u}",
+      "search_tag": "https://bandcamp.com/tag/{tag}"
+    },
+    "_file": "bandcamp.json"
+  },
+  {
+    "name": "BBC",
+    "domain": "bbc.co.uk",
+    "engine": "site",
+    "search": "https://www.bbc.co.uk/search?q={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.bbc.co.uk/search?q={q}"
+    },
+    "_file": "bbc.json"
+  },
+  {
+    "name": "Bing",
+    "domain": "bing.com",
+    "engine": "site",
+    "search": "https://www.bing.com/search?q={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://www.bing.com/search?q={q}"
+    },
+    "_file": "bing.json"
+  },
+  {
+    "name": "bioRxiv",
+    "domain": "biorxiv.org",
+    "engine": "site",
+    "search": "https://www.biorxiv.org/search/{q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://www.biorxiv.org/search/{q}"
+    },
+    "_file": "biorxiv.json"
+  },
+  {
+    "name": "Bitbucket",
+    "domain": "bitbucket.org",
+    "engine": "site",
+    "search": "https://bitbucket.org/repo/all?name={q}",
+    "profile": "https://bitbucket.org/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://bitbucket.org/repo/all?name={q}",
+      "profile": "https://bitbucket.org/{u}"
+    },
+    "_file": "bitbucket.json"
+  },
+  {
+    "name": "Bluesky",
+    "domain": "bsky.app",
+    "engine": "site",
+    "search": "https://bsky.app/search?q={q}",
+    "profile": "https://bsky.app/profile/{u}.bsky.social",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://bsky.app/search?q={q}",
+      "profile": "https://bsky.app/profile/{u}.bsky.social",
+      "post": "https://bsky.app/profile/{u}/post/{id}"
+    },
+    "_file": "bluesky.json"
+  },
+  {
+    "name": "Brave Search",
+    "domain": "search.brave.com",
+    "engine": "site",
+    "search": "https://search.brave.com/search?q={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://search.brave.com/search?q={q}"
+    },
+    "_file": "brave_search.json"
+  },
+  {
+    "name": "Cimri",
+    "domain": "cimri.com",
+    "engine": "site",
+    "search": "https://www.cimri.com/arama?q={q}",
+    "tags": [
+      "shopping",
+      "price_compare",
+      "tr"
+    ],
+    "notes": "Turkish price-comparison engine (like Akakce). Product cards are JavaScript-rendered: use open_browser_session + session_read, not read_page.",
+    "url_patterns": {
+      "search": "https://www.cimri.com/arama?q={q}",
+      "category": "https://www.cimri.com/{category}",
+      "category_sorted": "https://www.cimri.com/{category}?sortBy={sort}"
+    },
+    "examples": {
+      "phones": "https://www.cimri.com/cep-telefonlari"
+    },
+    "known_categories": {
+      "cep-telefonlari": "Cell phones",
+      "tabletler": "Tablets",
+      "bilgisayarlar": "Computers"
+    },
+    "warnings": [
+      "Checkout/coupon prices are not in the text layer - never claim them.",
+      "Pagination: the listing shows a limited number of cards first."
+    ],
+    "_file": "cimri.json"
+  },
+  {
+    "name": "ClinicalTrials",
+    "domain": "clinicaltrials.gov",
+    "engine": "site",
+    "search": "https://clinicaltrials.gov/search?term={q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://clinicaltrials.gov/search?term={q}"
+    },
+    "_file": "clinicaltrials.json"
+  },
+  {
+    "name": "CNN",
+    "domain": "cnn.com",
+    "engine": "site",
+    "search": "https://edition.cnn.com/search?q={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://edition.cnn.com/search?q={q}"
+    },
+    "_file": "cnn.json"
+  },
+  {
+    "name": "Codeberg",
+    "domain": "codeberg.org",
+    "engine": "site",
+    "search": "https://codeberg.org/explore/repos?q={q}",
+    "tags": [
+      "code",
+      "platform"
+    ],
+    "profile": "https://codeberg.org/{u}",
+    "url_patterns": {
+      "search": "https://codeberg.org/explore/repos?q={q}",
+      "profile": "https://codeberg.org/{u}",
+      "user": "https://codeberg.org/{u}",
+      "repo": "https://codeberg.org/{owner}/{repo}"
+    },
+    "_file": "codeberg.json"
+  },
+  {
+    "name": "CodePen",
+    "domain": "codepen.io",
+    "engine": "site",
+    "search": "https://codepen.io/search/pens?q={q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://codepen.io/search/pens?q={q}"
+    },
+    "_file": "codepen.json"
+  },
+  {
+    "name": "CodeSandbox",
+    "domain": "codesandbox.io",
+    "engine": "site",
+    "search": "https://codesandbox.io/search?query={q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://codesandbox.io/search?query={q}"
+    },
+    "_file": "codesandbox.json"
+  },
+  {
+    "name": "CORE",
+    "domain": "core.ac.uk",
+    "engine": "site",
+    "search": "https://core.ac.uk/search?q={q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://core.ac.uk/search?q={q}"
+    },
+    "_file": "core.json"
+  },
+  {
+    "name": "Coursera",
+    "domain": "coursera.org",
+    "engine": "site",
+    "search": "https://www.coursera.org/search?query={q}",
+    "tags": [
+      "education"
+    ],
+    "url_patterns": {
+      "search": "https://www.coursera.org/search?query={q}"
+    },
+    "_file": "coursera.json"
+  },
+  {
+    "name": "crates.io",
+    "domain": "crates.io",
+    "engine": "site",
+    "search": "https://crates.io/search?q={q}",
+    "profile": "https://crates.io/users/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://crates.io/search?q={q}",
+      "profile": "https://crates.io/users/{u}",
+      "crate": "https://crates.io/crates/{name}",
+      "user": "https://crates.io/users/{u}"
+    },
+    "_file": "crates.json"
+  },
+  {
+    "name": "Crunchbase",
+    "domain": "crunchbase.com",
+    "engine": "site",
+    "search": "https://www.crunchbase.com/textsearch?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://www.crunchbase.com/textsearch?q={q}"
+    },
+    "_file": "crunchbase.json"
+  },
+  {
+    "name": "data.gov",
+    "domain": "data.gov",
+    "engine": "site",
+    "search": "https://catalog.data.gov/dataset?q={q}",
+    "tags": [
+      "data"
+    ],
+    "url_patterns": {
+      "search": "https://catalog.data.gov/dataset?q={q}"
+    },
+    "_file": "data_gov.json"
+  },
+  {
+    "name": "Der Spiegel",
+    "domain": "spiegel.de",
+    "engine": "site",
+    "search": "https://www.spiegel.de/suche/?q={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.spiegel.de/suche/?q={q}"
+    },
+    "_file": "der_spiegel.json"
+  },
+  {
+    "name": "DEV Community",
+    "domain": "dev.to",
+    "engine": "site",
+    "search": "https://dev.to/search?q={q}",
+    "profile": "https://dev.to/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://dev.to/search?q={q}",
+      "profile": "https://dev.to/{u}",
+      "tag": "https://dev.to/t/{tag}",
+      "user": "https://dev.to/{u}"
+    },
+    "_file": "devto.json"
+  },
+  {
+    "name": "DevDocs",
+    "domain": "devdocs.io",
+    "engine": "site",
+    "search": "https://devdocs.io/#q={q}",
+    "tags": [
+      "docs",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://devdocs.io/#q={q}"
+    },
+    "_file": "devdocs.json"
+  },
+  {
+    "name": "Discogs",
+    "domain": "discogs.com",
+    "engine": "site",
+    "search": "https://www.discogs.com/search/?q={q}",
+    "tags": [
+      "music"
+    ],
+    "url_patterns": {
+      "search": "https://www.discogs.com/search/?q={q}",
+      "artist": "https://www.discogs.com/artist/{id}",
+      "release": "https://www.discogs.com/release/{id}"
+    },
+    "_file": "discogs.json"
+  },
+  {
+    "name": "Discord",
+    "domain": "discord.com",
+    "engine": "site",
+    "search": "https://discord.com/search?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://discord.com/search?q={q}"
+    },
+    "_file": "discord.json"
+  },
+  {
+    "name": "Docker Hub",
+    "domain": "hub.docker.com",
+    "engine": "site",
+    "search": "https://hub.docker.com/search?q={q}",
+    "profile": "https://hub.docker.com/u/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://hub.docker.com/search?q={q}",
+      "profile": "https://hub.docker.com/u/{u}",
+      "image": "https://hub.docker.com/r/{owner}/{repo}",
+      "user": "https://hub.docker.com/u/{u}"
+    },
+    "_file": "dockerhub.json"
+  },
+  {
+    "name": "Donanım Haber",
+    "domain": "donanimhaber.com",
+    "engine": "site",
+    "search": "https://www.donanimhaber.com/arama?q={q}",
+    "profile": "https://www.donanimhaber.com/profil/{u}",
+    "tags": [
+      "forum",
+      "platform",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://www.donanimhaber.com/arama?q={q}",
+      "profile": "https://www.donanimhaber.com/profil/{u}"
+    },
+    "_file": "donanimhaber.json"
+  },
+  {
+    "name": "DW",
+    "domain": "dw.com",
+    "engine": "site",
+    "search": "https://www.dw.com/search/?languageCode=en&item={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.dw.com/search/?languageCode=en&item={q}"
+    },
+    "_file": "dw.json"
+  },
+  {
+    "name": "eBay",
+    "domain": "ebay.com",
+    "engine": "site",
+    "search": "https://www.ebay.com/sch/i.html?_nkw={q}",
+    "tags": [
+      "shopping"
+    ],
+    "url_patterns": {
+      "search": "https://www.ebay.com/sch/i.html?_nkw={q}",
+      "search_sorted": "https://www.ebay.com/sch/i.html?_nkw={q}&_sop={sort}",
+      "search_price_range": "https://www.ebay.com/sch/i.html?_nkw={q}&_udlo={min_price}&_udhi={max_price}"
+    },
+    "_file": "ebay.json"
+  },
+  {
+    "name": "Ecosia",
+    "domain": "ecosia.org",
+    "engine": "site",
+    "search": "https://www.ecosia.org/search?q={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://www.ecosia.org/search?q={q}"
+    },
+    "_file": "ecosia.json"
+  },
+  {
+    "name": "edX",
+    "domain": "edx.org",
+    "engine": "site",
+    "search": "https://www.edx.org/search?q={q}",
+    "tags": [
+      "education"
+    ],
+    "url_patterns": {
+      "search": "https://www.edx.org/search?q={q}"
+    },
+    "_file": "edx.json"
+  },
+  {
+    "name": "Ekşi Sözlük",
+    "domain": "eksisozluk.com",
+    "engine": "site",
+    "search": "https://eksisozluk.com/?q={q}",
+    "profile": "https://eksisozluk.com/biri/{u}",
+    "tags": [
+      "forum",
+      "platform",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://eksisozluk.com/?q={q}",
+      "profile": "https://eksisozluk.com/biri/{u}"
+    },
+    "_file": "eksisozluk.json"
+  },
+  {
+    "name": "Engadget",
+    "domain": "engadget.com",
+    "engine": "site",
+    "search": "https://www.engadget.com/search/?q={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://www.engadget.com/search/?q={q}"
+    },
+    "_file": "engadget.json"
+  },
+  {
+    "name": "Etsy",
+    "domain": "etsy.com",
+    "engine": "site",
+    "search": "https://www.etsy.com/search?q={q}",
+    "tags": [
+      "shopping"
+    ],
+    "url_patterns": {
+      "search": "https://www.etsy.com/search?q={q}",
+      "search_sorted": "https://www.etsy.com/search?q={q}&order={sort}",
+      "shop": "https://www.etsy.com/shop/{u}"
+    },
+    "_file": "etsy.json"
+  },
+  {
+    "name": "Facebook",
+    "domain": "facebook.com",
+    "engine": "site",
+    "search": "https://www.facebook.com/search/top?q={q}",
+    "profile": "https://www.facebook.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.facebook.com/search/top?q={q}",
+      "profile": "https://www.facebook.com/{u}",
+      "user": "https://www.facebook.com/{u}"
+    },
+    "_file": "facebook.json"
+  },
+  {
+    "name": "Fedora Discussion",
+    "domain": "discussion.fedoraproject.org",
+    "engine": "site",
+    "search": "https://discussion.fedoraproject.org/search?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://discussion.fedoraproject.org/search?q={q}"
+    },
+    "_file": "fedora_discussion.json"
+  },
+  {
+    "name": "Flickr",
+    "domain": "flickr.com",
+    "engine": "site",
+    "search": "https://www.flickr.com/search/?text={q}",
+    "tags": [
+      "media"
+    ],
+    "url_patterns": {
+      "search": "https://www.flickr.com/search/?text={q}"
+    },
+    "_file": "flickr.json"
+  },
+  {
+    "name": "Genius",
+    "domain": "genius.com",
+    "engine": "site",
+    "search": "https://genius.com/search?q={q}",
+    "tags": [
+      "music"
+    ],
+    "url_patterns": {
+      "search": "https://genius.com/search?q={q}"
+    },
+    "_file": "genius.json"
+  },
+  {
+    "name": "Gitea",
+    "domain": "gitea.com",
+    "engine": "site",
+    "search": "https://gitea.com/explore/repos?q={q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://gitea.com/explore/repos?q={q}"
+    },
+    "_file": "gitea.json"
+  },
+  {
+    "name": "GitHub",
+    "domain": "github.com",
+    "engine": "site",
+    "search": "https://github.com/search?q={q}",
+    "profile": "https://github.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://github.com/search?q={q}",
+      "profile": "https://github.com/{u}",
+      "search_code": "https://github.com/search?q={q}&type=code",
+      "search_repos": "https://github.com/search?q={q}&type=repositories",
+      "search_issues": "https://github.com/search?q={q}&type=issues",
+      "user_repos": "https://github.com/{u}?tab=repositories",
+      "repo": "https://github.com/{owner}/{repo}"
+    },
+    "_file": "github.json"
+  },
+  {
+    "name": "GitHub Gists",
+    "domain": "gist.github.com",
+    "engine": "site",
+    "profile": "https://gist.github.com/{u}",
+    "tags": [
+      "platform"
+    ],
+    "url_patterns": {
+      "profile": "https://gist.github.com/{u}",
+      "user_gists": "https://gist.github.com/{u}"
+    },
+    "_file": "github_gists.json"
+  },
+  {
+    "name": "GitLab",
+    "domain": "gitlab.com",
+    "engine": "site",
+    "search": "https://gitlab.com/search?search={q}",
+    "profile": "https://gitlab.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://gitlab.com/search?search={q}",
+      "profile": "https://gitlab.com/{u}",
+      "search_code": "https://gitlab.com/search?search={q}&scope=blobs",
+      "project": "https://gitlab.com/{owner}/{repo}"
+    },
+    "_file": "gitlab.json"
+  },
+  {
+    "name": "Gitpod",
+    "domain": "gitpod.io",
+    "engine": "site",
+    "search": "https://gitpod.io/#search/{q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://gitpod.io/#search/{q}"
+    },
+    "_file": "gitpod.json"
+  },
+  {
+    "name": "Glassdoor",
+    "domain": "glassdoor.com",
+    "engine": "site",
+    "search": "https://www.glassdoor.com/Search/results.htm?keyword={q}",
+    "tags": [
+      "jobs"
+    ],
+    "url_patterns": {
+      "search": "https://www.glassdoor.com/Search/results.htm?keyword={q}"
+    },
+    "_file": "glassdoor.json"
+  },
+  {
+    "name": "Goodreads",
+    "domain": "goodreads.com",
+    "engine": "site",
+    "search": "https://www.goodreads.com/search?q={q}",
+    "profile": "https://www.goodreads.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.goodreads.com/search?q={q}",
+      "profile": "https://www.goodreads.com/{u}",
+      "book": "https://www.goodreads.com/book/show/{id}",
+      "author": "https://www.goodreads.com/author/show/{id}",
+      "user": "https://www.goodreads.com/{u}"
+    },
+    "_file": "goodreads.json"
+  },
+  {
+    "name": "Google",
+    "domain": "google.com",
+    "engine": "site",
+    "search": "https://www.google.com/search?q={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://www.google.com/search?q={q}"
+    },
+    "_file": "google.json"
+  },
+  {
+    "name": "Google News",
+    "domain": "news.google.com",
+    "engine": "site",
+    "search": "https://news.google.com/search?q={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://news.google.com/search?q={q}"
+    },
+    "_file": "google_news.json"
+  },
+  {
+    "name": "Google Scholar",
+    "domain": "scholar.google.com",
+    "engine": "site",
+    "search": "https://scholar.google.com/scholar?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://scholar.google.com/scholar?q={q}",
+      "search_year": "https://scholar.google.com/scholar?q={q}&as_ylo={year}"
+    },
+    "_file": "scholar.json"
+  },
+  {
+    "name": "Habr",
+    "domain": "habr.com",
+    "engine": "site",
+    "search": "https://habr.com/en/search/?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://habr.com/en/search/?q={q}"
+    },
+    "_file": "habr.json"
+  },
+  {
+    "name": "Hacker News",
+    "domain": "news.ycombinator.com",
+    "engine": "site",
+    "search": "https://hn.algolia.com/?q={q}",
+    "profile": "https://news.ycombinator.com/user?id={u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://hn.algolia.com/?q={q}",
+      "profile": "https://news.ycombinator.com/user?id={u}",
+      "item": "https://news.ycombinator.com/item?id={id}",
+      "user": "https://news.ycombinator.com/user?id={u}",
+      "search_sorted": "https://hn.algolia.com/?q={q}&s=date"
+    },
+    "_file": "hackernews.json"
+  },
+  {
+    "name": "Hashnode",
+    "domain": "hashnode.com",
+    "engine": "site",
+    "search": "https://hashnode.com/search?q={q}",
+    "profile": "https://hashnode.com/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://hashnode.com/search?q={q}",
+      "profile": "https://hashnode.com/@{u}",
+      "user": "https://hashnode.com/@{u}"
+    },
+    "_file": "hashnode.json"
+  },
+  {
+    "name": "Hepsiburada",
+    "domain": "hepsiburada.com",
+    "engine": "site",
+    "search": "https://www.hepsiburada.com/ara?q={q}",
+    "tags": [
+      "shopping",
+      "tr"
+    ],
+    "notes": "Large Turkish marketplace. Listings are JavaScript-rendered; read with open_browser_session.",
+    "url_patterns": {
+      "search": "https://www.hepsiburada.com/ara?q={q}",
+      "search_sorted_price": "https://www.hepsiburada.com/ara?q={q}&siralama=artanfiyat",
+      "search_price_range": "https://www.hepsiburada.com/ara?q={q}&fiyat={min_price}-{max_price}"
+    },
+    "examples": {
+      "samsung_phones_cheapest": "https://www.hepsiburada.com/ara?q=samsung+telefon&siralama=artanfiyat"
+    },
+    "sort_values": {
+      "artanfiyat": "price ascending",
+      "azalanfiyat": "price descending"
+    },
+    "warnings": [
+      "Cart/coupon prices are invisible in the text layer - never claim them.",
+      "siralama=artanfiyat sorts by ascending price."
+    ],
+    "_file": "hepsiburada.json"
+  },
+  {
+    "name": "Hugging Face",
+    "domain": "huggingface.co",
+    "engine": "site",
+    "search": "https://huggingface.co/search/full-text?q={q}",
+    "profile": "https://huggingface.co/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://huggingface.co/search/full-text?q={q}",
+      "profile": "https://huggingface.co/{u}",
+      "model": "https://huggingface.co/{owner}/{repo}",
+      "dataset": "https://huggingface.co/datasets/{owner}/{repo}",
+      "user": "https://huggingface.co/{u}"
+    },
+    "_file": "huggingface.json"
+  },
+  {
+    "name": "IMDb",
+    "domain": "imdb.com",
+    "engine": "site",
+    "search": "https://www.imdb.com/find/?q={q}",
+    "profile": "https://www.imdb.com/user/{u}/",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.imdb.com/find/?q={q}",
+      "profile": "https://www.imdb.com/user/{u}/",
+      "search_titles": "https://www.imdb.com/find/?q={q}&s=tt",
+      "title": "https://www.imdb.com/title/{id}/",
+      "person": "https://www.imdb.com/name/{id}/"
+    },
+    "_file": "imdb.json"
+  },
+  {
+    "name": "Imgur",
+    "domain": "imgur.com",
+    "engine": "site",
+    "search": "https://imgur.com/search?q={q}",
+    "tags": [
+      "media"
+    ],
+    "url_patterns": {
+      "search": "https://imgur.com/search?q={q}"
+    },
+    "_file": "imgur.json"
+  },
+  {
+    "name": "Indeed",
+    "domain": "indeed.com",
+    "engine": "site",
+    "search": "https://www.indeed.com/jobs?q={q}",
+    "tags": [
+      "jobs"
+    ],
+    "url_patterns": {
+      "search": "https://www.indeed.com/jobs?q={q}",
+      "search_location": "https://www.indeed.com/jobs?q={q}&l={location}",
+      "job": "https://www.indeed.com/viewjob?jk={id}"
+    },
+    "_file": "indeed.json"
+  },
+  {
+    "name": "Indiegogo",
+    "domain": "indiegogo.com",
+    "engine": "site",
+    "search": "https://www.indiegogo.com/explore?q={q}",
+    "tags": [
+      "funding"
+    ],
+    "url_patterns": {
+      "search": "https://www.indiegogo.com/explore?q={q}"
+    },
+    "_file": "indiegogo.json"
+  },
+  {
+    "name": "Instagram",
+    "domain": "instagram.com",
+    "engine": "site",
+    "search": "https://www.instagram.com/explore/search/keyword/?q={q}",
+    "profile": "https://www.instagram.com/{u}/",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.instagram.com/explore/search/keyword/?q={q}",
+      "profile": "https://www.instagram.com/{u}/",
+      "user": "https://www.instagram.com/{u}/",
+      "tag": "https://www.instagram.com/explore/tags/{tag}/"
+    },
+    "_file": "instagram.json"
+  },
+  {
+    "name": "Internet Archive",
+    "domain": "archive.org",
+    "engine": "site",
+    "search": "https://archive.org/search?query={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://archive.org/search?query={q}",
+      "search_sorted": "https://archive.org/search?query={q}&sort={sort}",
+      "item": "https://archive.org/details/{id}"
+    },
+    "_file": "archive.json"
+  },
+  {
+    "name": "itch.io",
+    "domain": "itch.io",
+    "engine": "site",
+    "search": "https://itch.io/search?q={q}",
+    "profile": "https://{u}.itch.io",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://itch.io/search?q={q}",
+      "profile": "https://{u}.itch.io",
+      "game": "https://{u}.itch.io/{game}"
+    },
+    "_file": "itchio.json"
+  },
+  {
+    "name": "İnci Sözlük",
+    "domain": "incisozluk.com.tr",
+    "engine": "site",
+    "search": "https://incisozluk.com.tr/?q={q}",
+    "tags": [
+      "forum",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://incisozluk.com.tr/?q={q}"
+    },
+    "_file": "incisozluk.json"
+  },
+  {
+    "name": "JSTOR",
+    "domain": "jstor.org",
+    "engine": "site",
+    "search": "https://www.jstor.org/action/doBasicSearch?Query={q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://www.jstor.org/action/doBasicSearch?Query={q}"
+    },
+    "_file": "jstor.json"
+  },
+  {
+    "name": "Kaggle",
+    "domain": "kaggle.com",
+    "engine": "site",
+    "search": "https://www.kaggle.com/search?q={q}",
+    "profile": "https://www.kaggle.com/{u}",
+    "tags": [
+      "data",
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.kaggle.com/search?q={q}",
+      "profile": "https://www.kaggle.com/{u}",
+      "dataset": "https://www.kaggle.com/datasets/{owner}/{name}",
+      "notebook": "https://www.kaggle.com/code/{owner}/{name}",
+      "user": "https://www.kaggle.com/{u}"
+    },
+    "_file": "kaggle.json"
+  },
+  {
+    "name": "Keybase",
+    "domain": "keybase.io",
+    "engine": "site",
+    "search": "https://keybase.io/{q}",
+    "profile": "https://keybase.io/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://keybase.io/{q}",
+      "profile": "https://keybase.io/{u}",
+      "user": "https://keybase.io/{u}"
+    },
+    "_file": "keybase.json"
+  },
+  {
+    "name": "Khan Academy",
+    "domain": "khanacademy.org",
+    "engine": "site",
+    "search": "https://www.khanacademy.org/search?page_search_query={q}",
+    "tags": [
+      "education"
+    ],
+    "url_patterns": {
+      "search": "https://www.khanacademy.org/search?page_search_query={q}"
+    },
+    "_file": "khan_academy.json"
+  },
+  {
+    "name": "Kickstarter",
+    "domain": "kickstarter.com",
+    "engine": "site",
+    "search": "https://www.kickstarter.com/discover/advanced?term={q}",
+    "tags": [
+      "funding"
+    ],
+    "url_patterns": {
+      "search": "https://www.kickstarter.com/discover/advanced?term={q}"
+    },
+    "_file": "kickstarter.json"
+  },
+  {
+    "name": "Kızlar Soruyor",
+    "domain": "kizlarsoruyor.com",
+    "engine": "site",
+    "search": "https://www.kizlarsoruyor.com/arama?q={q}",
+    "tags": [
+      "forum",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://www.kizlarsoruyor.com/arama?q={q}"
+    },
+    "_file": "kizlarsoruyor.json"
+  },
+  {
+    "name": "Last.fm",
+    "domain": "last.fm",
+    "engine": "site",
+    "search": "https://www.last.fm/search?q={q}",
+    "tags": [
+      "music"
+    ],
+    "url_patterns": {
+      "search": "https://www.last.fm/search?q={q}"
+    },
+    "_file": "last_fm.json"
+  },
+  {
+    "name": "Le Monde",
+    "domain": "lemonde.fr",
+    "engine": "site",
+    "search": "https://www.lemonde.fr/recherche/?search_keywords={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.lemonde.fr/recherche/?search_keywords={q}"
+    },
+    "_file": "le_monde.json"
+  },
+  {
+    "name": "Letterboxd",
+    "domain": "letterboxd.com",
+    "engine": "site",
+    "search": "https://letterboxd.com/search/{q}/",
+    "profile": "https://letterboxd.com/{u}/",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://letterboxd.com/search/{q}/",
+      "profile": "https://letterboxd.com/{u}/",
+      "film": "https://letterboxd.com/film/{slug}/",
+      "user": "https://letterboxd.com/{u}/"
+    },
+    "_file": "letterboxd.json"
+  },
+  {
+    "name": "LinkedIn",
+    "domain": "linkedin.com",
+    "engine": "site",
+    "search": "https://www.linkedin.com/search/results/all/?keywords={q}",
+    "profile": "https://www.linkedin.com/in/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.linkedin.com/search/results/all/?keywords={q}",
+      "profile": "https://www.linkedin.com/in/{u}",
+      "user": "https://www.linkedin.com/in/{u}",
+      "company": "https://www.linkedin.com/company/{u}"
+    },
+    "_file": "linkedin.json"
+  },
+  {
+    "name": "Linux.org",
+    "domain": "linux.org",
+    "engine": "site",
+    "search": "https://www.linux.org/search/?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://www.linux.org/search/?q={q}"
+    },
+    "_file": "linux_org.json"
+  },
+  {
+    "name": "Lobsters",
+    "domain": "lobste.rs",
+    "engine": "site",
+    "search": "https://lobste.rs/search?q={q}",
+    "profile": "https://lobste.rs/~{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://lobste.rs/search?q={q}",
+      "profile": "https://lobste.rs/~{u}",
+      "user": "https://lobste.rs/~{u}"
+    },
+    "_file": "lobsters.json"
+  },
+  {
+    "name": "Marginalia",
+    "domain": "search.marginalia.nu",
+    "engine": "site",
+    "search": "https://search.marginalia.nu/search?query={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://search.marginalia.nu/search?query={q}"
+    },
+    "_file": "marginalia.json"
+  },
+  {
+    "name": "Mastodon",
+    "domain": "mastodon.social",
+    "engine": "site",
+    "search": "https://mastodon.social/search?q={q}",
+    "profile": "https://mastodon.social/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://mastodon.social/search?q={q}",
+      "profile": "https://mastodon.social/@{u}",
+      "user": "https://mastodon.social/@{u}",
+      "tag": "https://mastodon.social/tags/{tag}"
+    },
+    "_file": "mastodon.json"
+  },
+  {
+    "name": "MDN",
+    "domain": "developer.mozilla.org",
+    "engine": "site",
+    "search": "https://developer.mozilla.org/en-US/search?q={q}",
+    "tags": [
+      "docs",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://developer.mozilla.org/en-US/search?q={q}"
+    },
+    "_file": "mdn.json"
+  },
+  {
+    "name": "Medium",
+    "domain": "medium.com",
+    "engine": "site",
+    "search": "https://medium.com/search?q={q}",
+    "profile": "https://medium.com/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://medium.com/search?q={q}",
+      "profile": "https://medium.com/@{u}",
+      "tag": "https://medium.com/tag/{tag}",
+      "user": "https://medium.com/@{u}"
+    },
+    "_file": "medium.json"
+  },
+  {
+    "name": "MIT OCW",
+    "domain": "ocw.mit.edu",
+    "engine": "site",
+    "search": "https://ocw.mit.edu/search/?q={q}",
+    "tags": [
+      "education"
+    ],
+    "url_patterns": {
+      "search": "https://ocw.mit.edu/search/?q={q}"
+    },
+    "_file": "mit_ocw.json"
+  },
+  {
+    "name": "Mojeek",
+    "domain": "mojeek.com",
+    "engine": "site",
+    "search": "https://www.mojeek.com/search?q={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://www.mojeek.com/search?q={q}"
+    },
+    "_file": "mojeek.json"
+  },
+  {
+    "name": "n11",
+    "domain": "n11.com",
+    "engine": "site",
+    "search": "https://www.n11.com/arama?q={q}",
+    "tags": [
+      "shopping",
+      "tr"
+    ],
+    "notes": "Turkish marketplace. Listings are JavaScript-rendered; read with open_browser_session.",
+    "url_patterns": {
+      "search": "https://www.n11.com/arama?q={q}",
+      "search_sorted_price": "https://www.n11.com/arama?q={q}&srt=PRICE_LOW",
+      "search_price_range": "https://www.n11.com/arama?q={q}&minPrice={min_price}&maxPrice={max_price}"
+    },
+    "examples": {
+      "samsung_phones_cheapest": "https://www.n11.com/arama?q=samsung+telefon&srt=PRICE_LOW"
+    },
+    "sort_values": {
+      "PRICE_LOW": "price ascending",
+      "PRICE_HIGH": "price descending"
+    },
+    "warnings": [
+      "ListItem and cart prices can differ on n11; only the listed price is visible.",
+      "srt=PRICE_LOW sorts by ascending price."
+    ],
+    "_file": "n11.json"
+  },
+  {
+    "name": "npm",
+    "domain": "npmjs.com",
+    "engine": "site",
+    "search": "https://www.npmjs.com/search?q={q}",
+    "profile": "https://www.npmjs.com/~{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.npmjs.com/search?q={q}",
+      "profile": "https://www.npmjs.com/~{u}",
+      "package": "https://www.npmjs.com/package/{name}",
+      "user_packages": "https://www.npmjs.com/~{u}"
+    },
+    "_file": "npmjs.json"
+  },
+  {
+    "name": "NYTimes",
+    "domain": "nytimes.com",
+    "engine": "site",
+    "search": "https://www.nytimes.com/search?query={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.nytimes.com/search?query={q}"
+    },
+    "_file": "nytimes.json"
+  },
+  {
+    "name": "OpenLibrary",
+    "domain": "openlibrary.org",
+    "engine": "site",
+    "search": "https://openlibrary.org/search?q={q}",
+    "tags": [
+      "books"
+    ],
+    "url_patterns": {
+      "search": "https://openlibrary.org/search?q={q}",
+      "work": "https://openlibrary.org/works/{id}",
+      "author": "https://openlibrary.org/authors/{id}"
+    },
+    "_file": "openlibrary.json"
+  },
+  {
+    "name": "OpenStreetMap",
+    "domain": "openstreetmap.org",
+    "engine": "site",
+    "search": "https://www.openstreetmap.org/search?query={q}",
+    "tags": [
+      "local",
+      "maps"
+    ],
+    "url_patterns": {
+      "search": "https://www.openstreetmap.org/search?query={q}"
+    },
+    "_file": "openstreetmap.json"
+  },
+  {
+    "name": "OurWorldInData",
+    "domain": "ourworldindata.org",
+    "engine": "site",
+    "search": "https://ourworldindata.org/search?q={q}",
+    "tags": [
+      "data"
+    ],
+    "url_patterns": {
+      "search": "https://ourworldindata.org/search?q={q}"
+    },
+    "_file": "ourworldindata.json"
+  },
+  {
+    "name": "Pexels",
+    "domain": "pexels.com",
+    "engine": "site",
+    "search": "https://www.pexels.com/search/{q}/",
+    "tags": [
+      "media"
+    ],
+    "url_patterns": {
+      "search": "https://www.pexels.com/search/{q}/"
+    },
+    "_file": "pexels.json"
+  },
+  {
+    "name": "Pinterest",
+    "domain": "pinterest.com",
+    "engine": "site",
+    "search": "https://www.pinterest.com/search/pins/?q={q}",
+    "profile": "https://www.pinterest.com/{u}/",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.pinterest.com/search/pins/?q={q}",
+      "profile": "https://www.pinterest.com/{u}/",
+      "user": "https://www.pinterest.com/{u}/"
+    },
+    "_file": "pinterest.json"
+  },
+  {
+    "name": "Product Hunt",
+    "domain": "producthunt.com",
+    "engine": "site",
+    "search": "https://www.producthunt.com/search?q={q}",
+    "profile": "https://www.producthunt.com/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.producthunt.com/search?q={q}",
+      "profile": "https://www.producthunt.com/@{u}",
+      "product": "https://www.producthunt.com/posts/{slug}",
+      "user": "https://www.producthunt.com/@{u}"
+    },
+    "_file": "producthunt.json"
+  },
+  {
+    "name": "Project Gutenberg",
+    "domain": "gutenberg.org",
+    "engine": "site",
+    "search": "https://www.gutenberg.org/ebooks/search/?query={q}",
+    "tags": [
+      "books"
+    ],
+    "url_patterns": {
+      "search": "https://www.gutenberg.org/ebooks/search/?query={q}"
+    },
+    "_file": "project_gutenberg.json"
+  },
+  {
+    "name": "PubMed",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "engine": "site",
+    "search": "https://pubmed.ncbi.nlm.nih.gov/?term={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://pubmed.ncbi.nlm.nih.gov/?term={q}",
+      "search_sorted": "https://pubmed.ncbi.nlm.nih.gov/?term={q}&sort={sort}",
+      "article": "https://pubmed.ncbi.nlm.nih.gov/{id}/"
+    },
+    "_file": "pubmed.json"
+  },
+  {
+    "name": "PubMed Central",
+    "domain": "ncbi.nlm.nih.gov",
+    "engine": "site",
+    "search": "https://www.ncbi.nlm.nih.gov/search/all/?term={q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://www.ncbi.nlm.nih.gov/search/all/?term={q}"
+    },
+    "_file": "pubmed_central.json"
+  },
+  {
+    "name": "PyPI",
+    "domain": "pypi.org",
+    "engine": "site",
+    "search": "https://pypi.org/search/?q={q}",
+    "profile": "https://pypi.org/user/{u}/",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://pypi.org/search/?q={q}",
+      "profile": "https://pypi.org/user/{u}/",
+      "project": "https://pypi.org/project/{name}/",
+      "user": "https://pypi.org/user/{u}/"
+    },
+    "_file": "pypi.json"
+  },
+  {
+    "name": "Python Docs",
+    "domain": "docs.python.org",
+    "engine": "site",
+    "search": "https://docs.python.org/3/search.html?q={q}",
+    "tags": [
+      "docs"
+    ],
+    "url_patterns": {
+      "search": "https://docs.python.org/3/search.html?q={q}"
+    },
+    "_file": "python_docs.json"
+  },
+  {
+    "name": "Quora",
+    "domain": "quora.com",
+    "engine": "site",
+    "search": "https://www.quora.com/search?q={q}",
+    "profile": "https://www.quora.com/profile/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.quora.com/search?q={q}",
+      "profile": "https://www.quora.com/profile/{u}",
+      "user": "https://www.quora.com/profile/{u}"
+    },
+    "_file": "quora.json"
+  },
+  {
+    "name": "R10.net",
+    "domain": "r10.net",
+    "engine": "site",
+    "search": "https://www.r10.net/search?q={q}",
+    "tags": [
+      "forum",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://www.r10.net/search?q={q}"
+    },
+    "_file": "r10.json"
+  },
+  {
+    "name": "Reddit",
+    "domain": "reddit.com",
+    "engine": "site",
+    "search": "https://www.reddit.com/search/?q={q}",
+    "profile": "https://www.reddit.com/user/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.reddit.com/search/?q={q}",
+      "profile": "https://www.reddit.com/user/{u}",
+      "search_sorted": "https://www.reddit.com/search/?q={q}&sort={sort}",
+      "subreddit": "https://www.reddit.com/r/{subreddit}",
+      "user_posts": "https://www.reddit.com/user/{u}/submitted"
+    },
+    "_file": "reddit.json"
+  },
+  {
+    "name": "Replit",
+    "domain": "replit.com",
+    "engine": "site",
+    "search": "https://replit.com/search?q={q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://replit.com/search?q={q}"
+    },
+    "_file": "replit.json"
+  },
+  {
+    "name": "ResearchGate",
+    "domain": "researchgate.net",
+    "engine": "site",
+    "search": "https://www.researchgate.net/search?q={q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://www.researchgate.net/search?q={q}"
+    },
+    "_file": "researchgate.json"
+  },
+  {
+    "name": "Reuters",
+    "domain": "reuters.com",
+    "engine": "site",
+    "search": "https://www.reuters.com/site-search/?query={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.reuters.com/site-search/?query={q}"
+    },
+    "_file": "reuters.json"
+  },
+  {
+    "name": "Searx",
+    "domain": "searx.be",
+    "engine": "site",
+    "search": "https://searx.be/search?q={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://searx.be/search?q={q}"
+    },
+    "_file": "searx.json"
+  },
+  {
+    "name": "Semantic Scholar",
+    "domain": "semanticscholar.org",
+    "engine": "site",
+    "search": "https://www.semanticscholar.org/search?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://www.semanticscholar.org/search?q={q}",
+      "paper": "https://www.semanticscholar.org/paper/{id}"
+    },
+    "_file": "semanticscholar.json"
+  },
+  {
+    "name": "Server Fault",
+    "domain": "serverfault.com",
+    "engine": "site",
+    "search": "https://serverfault.com/search?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://serverfault.com/search?q={q}"
+    },
+    "_file": "serverfault.json"
+  },
+  {
+    "name": "Slashdot",
+    "domain": "slashdot.org",
+    "engine": "site",
+    "search": "https://slashdot.org/index2.pl?fhfilter={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://slashdot.org/index2.pl?fhfilter={q}"
+    },
+    "_file": "slashdot.json"
+  },
+  {
+    "name": "SoundCloud",
+    "domain": "soundcloud.com",
+    "engine": "site",
+    "search": "https://soundcloud.com/search?q={q}",
+    "profile": "https://soundcloud.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://soundcloud.com/search?q={q}",
+      "profile": "https://soundcloud.com/{u}",
+      "user": "https://soundcloud.com/{u}",
+      "tag": "https://soundcloud.com/tags/{tag}"
+    },
+    "_file": "soundcloud.json"
+  },
+  {
+    "name": "SourceForge",
+    "domain": "sourceforge.net",
+    "engine": "site",
+    "search": "https://sourceforge.net/directory/?q={q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://sourceforge.net/directory/?q={q}"
+    },
+    "_file": "sourceforge.json"
+  },
+  {
+    "name": "Spotify",
+    "domain": "spotify.com",
+    "engine": "site",
+    "search": "https://open.spotify.com/search/{q}",
+    "profile": "https://open.spotify.com/user/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://open.spotify.com/search/{q}",
+      "profile": "https://open.spotify.com/user/{u}",
+      "track": "https://open.spotify.com/track/{id}",
+      "album": "https://open.spotify.com/album/{id}",
+      "artist": "https://open.spotify.com/artist/{id}",
+      "playlist": "https://open.spotify.com/playlist/{id}"
+    },
+    "_file": "spotify.json"
+  },
+  {
+    "name": "SSRN",
+    "domain": "ssrn.com",
+    "engine": "site",
+    "search": "https://papers.ssrn.com/sol3/results.cfm?txtKey_Words={q}",
+    "tags": [
+      "papers"
+    ],
+    "url_patterns": {
+      "search": "https://papers.ssrn.com/sol3/results.cfm?txtKey_Words={q}"
+    },
+    "_file": "ssrn.json"
+  },
+  {
+    "name": "Stack Exchange",
+    "domain": "stackexchange.com",
+    "engine": "site",
+    "search": "https://stackexchange.com/search?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://stackexchange.com/search?q={q}"
+    },
+    "_file": "stack_exchange.json"
+  },
+  {
+    "name": "Stack Overflow",
+    "domain": "stackoverflow.com",
+    "engine": "site",
+    "search": "https://stackoverflow.com/search?q={q}",
+    "profile": "https://stackoverflow.com/users?tab=Reputation&filter=all&search={u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://stackoverflow.com/search?q={q}",
+      "profile": "https://stackoverflow.com/users?tab=Reputation&filter=all&search={u}",
+      "search_sorted": "https://stackoverflow.com/search?q={q}&tab={sort}",
+      "question": "https://stackoverflow.com/questions/{id}",
+      "user": "https://stackoverflow.com/users/{id}"
+    },
+    "_file": "stackoverflow.json"
+  },
+  {
+    "name": "StackBlitz",
+    "domain": "stackblitz.com",
+    "engine": "site",
+    "search": "https://stackblitz.com/search?q={q}",
+    "tags": [
+      "code"
+    ],
+    "url_patterns": {
+      "search": "https://stackblitz.com/search?q={q}"
+    },
+    "_file": "stackblitz.json"
+  },
+  {
+    "name": "Startpage",
+    "domain": "startpage.com",
+    "engine": "site",
+    "search": "https://www.startpage.com/sp/search?query={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://www.startpage.com/sp/search?query={q}"
+    },
+    "_file": "startpage.json"
+  },
+  {
+    "name": "Steam",
+    "domain": "steamcommunity.com",
+    "engine": "site",
+    "search": "https://steamcommunity.com/search/users/?q={q}",
+    "profile": "https://steamcommunity.com/id/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://steamcommunity.com/search/users/?q={q}",
+      "profile": "https://steamcommunity.com/id/{u}",
+      "user": "https://steamcommunity.com/id/{u}",
+      "app": "https://store.steampowered.com/app/{id}/"
+    },
+    "_file": "steam.json"
+  },
+  {
+    "name": "Substack",
+    "domain": "substack.com",
+    "engine": "site",
+    "search": "https://substack.com/search/{q}",
+    "profile": "https://{u}.substack.com",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://substack.com/search/{q}",
+      "profile": "https://{u}.substack.com",
+      "publication": "https://{u}.substack.com"
+    },
+    "_file": "substack.json"
+  },
+  {
+    "name": "Super User",
+    "domain": "superuser.com",
+    "engine": "site",
+    "search": "https://superuser.com/search?q={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://superuser.com/search?q={q}"
+    },
+    "_file": "superuser.json"
+  },
+  {
+    "name": "TechCrunch",
+    "domain": "techcrunch.com",
+    "engine": "site",
+    "search": "https://techcrunch.com/?s={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://techcrunch.com/?s={q}"
+    },
+    "_file": "techcrunch.json"
+  },
+  {
+    "name": "Technopat Sosyal",
+    "domain": "technopat.net",
+    "engine": "site",
+    "search": "https://www.technopat.net/sosyal/ara?q={q}",
+    "profile": "https://www.technopat.net/sosyal/uye/{u}",
+    "tags": [
+      "forum",
+      "platform",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://www.technopat.net/sosyal/ara?q={q}",
+      "profile": "https://www.technopat.net/sosyal/uye/{u}"
+    },
+    "_file": "technopat.json"
+  },
+  {
+    "name": "Telegram",
+    "domain": "t.me",
+    "engine": "site",
+    "search": "https://t.me/search?q={q}",
+    "profile": "https://t.me/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://t.me/search?q={q}",
+      "profile": "https://t.me/{u}",
+      "channel": "https://t.me/{u}"
+    },
+    "_file": "telegram.json"
+  },
+  {
+    "name": "The Guardian",
+    "domain": "theguardian.com",
+    "engine": "site",
+    "search": "https://www.theguardian.com/uk/search?q={q}",
+    "tags": [
+      "news"
+    ],
+    "url_patterns": {
+      "search": "https://www.theguardian.com/uk/search?q={q}"
+    },
+    "_file": "the_guardian.json"
+  },
+  {
+    "name": "The Register",
+    "domain": "theregister.com",
+    "engine": "site",
+    "search": "https://www.theregister.com/search/?q={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://www.theregister.com/search/?q={q}"
+    },
+    "_file": "the_register.json"
+  },
+  {
+    "name": "The Verge",
+    "domain": "theverge.com",
+    "engine": "site",
+    "search": "https://www.theverge.com/search?q={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://www.theverge.com/search?q={q}"
+    },
+    "_file": "the_verge.json"
+  },
+  {
+    "name": "Threads",
+    "domain": "threads.net",
+    "engine": "site",
+    "search": "https://www.threads.net/search?q={q}",
+    "profile": "https://www.threads.net/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.threads.net/search?q={q}",
+      "profile": "https://www.threads.net/@{u}",
+      "user": "https://www.threads.net/@{u}"
+    },
+    "_file": "threads.json"
+  },
+  {
+    "name": "TikTok",
+    "domain": "tiktok.com",
+    "engine": "site",
+    "search": "https://www.tiktok.com/search?q={q}",
+    "profile": "https://www.tiktok.com/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.tiktok.com/search?q={q}",
+      "profile": "https://www.tiktok.com/@{u}",
+      "user": "https://www.tiktok.com/@{u}",
+      "tag": "https://www.tiktok.com/tag/{tag}"
+    },
+    "_file": "tiktok.json"
+  },
+  {
+    "name": "Trendyol",
+    "domain": "trendyol.com",
+    "engine": "site",
+    "search": "https://www.trendyol.com/sr?q={q}",
+    "tags": [
+      "shopping",
+      "tr"
+    ],
+    "notes": "Large Turkish marketplace. Product listings are JavaScript-rendered; read with open_browser_session.",
+    "url_patterns": {
+      "search": "https://www.trendyol.com/sr?q={q}",
+      "search_sorted_price": "https://www.trendyol.com/sr?q={q}&sst=PRICE_BY_ASC",
+      "search_price_range": "https://www.trendyol.com/sr?q={q}&price={min_price}-{max_price}",
+      "category_sorted": "https://www.trendyol.com/{category}?sst=PRICE_BY_ASC"
+    },
+    "examples": {
+      "samsung_phones_cheapest": "https://www.trendyol.com/sr?q=samsung%20telefon&sst=PRICE_BY_ASC",
+      "phones_under_50000": "https://www.trendyol.com/sr?q=telefon&price=0-50000"
+    },
+    "sort_values": {
+      "PRICE_BY_ASC": "price ascending",
+      "PRICE_BY_DESC": "price descending"
+    },
+    "warnings": [
+      "Trendyol shows a seller/marketplace price; cart coupon prices are invisible.",
+      "sst is the sort parameter; price=min-max is the price filter."
+    ],
+    "_file": "trendyol.json"
+  },
+  {
+    "name": "TripAdvisor",
+    "domain": "tripadvisor.com",
+    "engine": "site",
+    "search": "https://www.tripadvisor.com/Search?q={q}",
+    "tags": [
+      "local"
+    ],
+    "url_patterns": {
+      "search": "https://www.tripadvisor.com/Search?q={q}"
+    },
+    "_file": "tripadvisor.json"
+  },
+  {
+    "name": "Tumblr",
+    "domain": "tumblr.com",
+    "engine": "site",
+    "search": "https://www.tumblr.com/search/{q}",
+    "profile": "https://{u}.tumblr.com",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.tumblr.com/search/{q}",
+      "profile": "https://{u}.tumblr.com",
+      "blog": "https://{u}.tumblr.com"
+    },
+    "_file": "tumblr.json"
+  },
+  {
+    "name": "Twitch",
+    "domain": "twitch.tv",
+    "engine": "site",
+    "search": "https://www.twitch.tv/search?term={q}",
+    "profile": "https://www.twitch.tv/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.twitch.tv/search?term={q}",
+      "profile": "https://www.twitch.tv/{u}",
+      "channel": "https://www.twitch.tv/{u}",
+      "video": "https://www.twitch.tv/videos/{id}"
+    },
+    "_file": "twitch.json"
+  },
+  {
+    "name": "Udemy",
+    "domain": "udemy.com",
+    "engine": "site",
+    "search": "https://www.udemy.com/courses/search/?q={q}",
+    "tags": [
+      "education"
+    ],
+    "url_patterns": {
+      "search": "https://www.udemy.com/courses/search/?q={q}"
+    },
+    "_file": "udemy.json"
+  },
+  {
+    "name": "Uludağ Sözlük",
+    "domain": "uludagsozluk.com",
+    "engine": "site",
+    "search": "https://www.uludagsozluk.com/?q={q}",
+    "profile": "https://www.uludagsozluk.com/user/{u}",
+    "tags": [
+      "forum",
+      "platform",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://www.uludagsozluk.com/?q={q}",
+      "profile": "https://www.uludagsozluk.com/user/{u}"
+    },
+    "_file": "uludagsozluk.json"
+  },
+  {
+    "name": "Unix SE",
+    "domain": "unix.stackexchange.com",
+    "engine": "site",
+    "search": "https://unix.stackexchange.com/search?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://unix.stackexchange.com/search?q={q}"
+    },
+    "_file": "unix_se.json"
+  },
+  {
+    "name": "Unsplash",
+    "domain": "unsplash.com",
+    "engine": "site",
+    "search": "https://unsplash.com/s/photos/{q}",
+    "tags": [
+      "media"
+    ],
+    "url_patterns": {
+      "search": "https://unsplash.com/s/photos/{q}"
+    },
+    "_file": "unsplash.json"
+  },
+  {
+    "name": "Upwork",
+    "domain": "upwork.com",
+    "engine": "site",
+    "search": "https://www.upwork.com/nx/search/talent/?q={q}",
+    "tags": [
+      "jobs"
+    ],
+    "url_patterns": {
+      "search": "https://www.upwork.com/nx/search/talent/?q={q}",
+      "freelancer": "https://www.upwork.com/freelancers/{u}"
+    },
+    "_file": "upwork.json"
+  },
+  {
+    "name": "V2EX",
+    "domain": "v2ex.com",
+    "engine": "site",
+    "search": "https://www.v2ex.com/?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://www.v2ex.com/?q={q}"
+    },
+    "_file": "v2ex.json"
+  },
+  {
+    "name": "Wayback Machine",
+    "domain": "web.archive.org",
+    "engine": "site",
+    "search": "https://web.archive.org/web/*/{q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://web.archive.org/web/*/{q}",
+      "snapshot": "https://web.archive.org/web/{date}/{url}"
+    },
+    "_file": "wayback.json"
+  },
+  {
+    "name": "Webmaster Forum",
+    "domain": "webmasterforum.net",
+    "engine": "site",
+    "search": "https://www.webmasterforum.net/search?q={q}",
+    "tags": [
+      "forum",
+      "tr"
+    ],
+    "url_patterns": {
+      "search": "https://www.webmasterforum.net/search?q={q}"
+    },
+    "_file": "webmasterforum.json"
+  },
+  {
+    "name": "Wikidata",
+    "domain": "wikidata.org",
+    "engine": "site",
+    "search": "https://www.wikidata.org/w/index.php?search={q}",
+    "tags": [
+      "wiki"
+    ],
+    "url_patterns": {
+      "search": "https://www.wikidata.org/w/index.php?search={q}"
+    },
+    "_file": "wikidata.json"
+  },
+  {
+    "name": "Wikipedia",
+    "domain": "wikipedia.org",
+    "engine": "site",
+    "search": "https://en.wikipedia.org/w/index.php?search={q}",
+    "tags": [
+      "global"
+    ],
+    "url_patterns": {
+      "search": "https://en.wikipedia.org/w/index.php?search={q}",
+      "article": "https://en.wikipedia.org/wiki/{title}",
+      "search_lang": "https://{lang}.wikipedia.org/w/index.php?search={q}"
+    },
+    "_file": "wikipedia.json"
+  },
+  {
+    "name": "Wiktionary",
+    "domain": "wiktionary.org",
+    "engine": "site",
+    "search": "https://en.wiktionary.org/w/index.php?search={q}",
+    "tags": [
+      "wiki"
+    ],
+    "url_patterns": {
+      "search": "https://en.wiktionary.org/w/index.php?search={q}"
+    },
+    "_file": "wiktionary.json"
+  },
+  {
+    "name": "Wired",
+    "domain": "wired.com",
+    "engine": "site",
+    "search": "https://www.wired.com/search/?q={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://www.wired.com/search/?q={q}"
+    },
+    "_file": "wired.json"
+  },
+  {
+    "name": "X (Twitter)",
+    "domain": "x.com",
+    "engine": "site",
+    "search": "https://x.com/search?q={q}",
+    "profile": "https://x.com/{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://x.com/search?q={q}",
+      "profile": "https://x.com/{u}",
+      "search_sorted": "https://x.com/search?q={q}&f={sort}",
+      "user": "https://x.com/{u}"
+    },
+    "_file": "twitter.json"
+  },
+  {
+    "name": "XDA Forums",
+    "domain": "xdaforums.com",
+    "engine": "site",
+    "search": "https://xdaforums.com/search/?q={q}",
+    "tags": [
+      "forum"
+    ],
+    "url_patterns": {
+      "search": "https://xdaforums.com/search/?q={q}"
+    },
+    "_file": "xda_forums.json"
+  },
+  {
+    "name": "Yandex",
+    "domain": "yandex.com",
+    "engine": "site",
+    "search": "https://yandex.com/search/?text={q}",
+    "tags": [
+      "searchengine"
+    ],
+    "url_patterns": {
+      "search": "https://yandex.com/search/?text={q}"
+    },
+    "_file": "yandex.json"
+  },
+  {
+    "name": "Yelp",
+    "domain": "yelp.com",
+    "engine": "site",
+    "search": "https://www.yelp.com/search?find_desc={q}",
+    "tags": [
+      "local"
+    ],
+    "url_patterns": {
+      "search": "https://www.yelp.com/search?find_desc={q}"
+    },
+    "_file": "yelp.json"
+  },
+  {
+    "name": "YouTube",
+    "domain": "youtube.com",
+    "engine": "site",
+    "search": "https://www.youtube.com/results?search_query={q}",
+    "profile": "https://www.youtube.com/@{u}",
+    "tags": [
+      "global",
+      "platform"
+    ],
+    "url_patterns": {
+      "search": "https://www.youtube.com/results?search_query={q}",
+      "profile": "https://www.youtube.com/@{u}",
+      "search_sorted": "https://www.youtube.com/results?search_query={q}&sp={sort}",
+      "channel": "https://www.youtube.com/@{u}",
+      "video": "https://www.youtube.com/watch?v={id}"
+    },
+    "_file": "youtube.json"
+  },
+  {
+    "name": "ZDNet",
+    "domain": "zdnet.com",
+    "engine": "site",
+    "search": "https://www.zdnet.com/search/?q={q}",
+    "tags": [
+      "news",
+      "tech"
+    ],
+    "url_patterns": {
+      "search": "https://www.zdnet.com/search/?q={q}"
+    },
+    "_file": "zdnet.json"
+  }
+]

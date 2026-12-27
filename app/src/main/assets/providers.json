@@ -1,0 +1,181 @@
+{
+  "_comment": "Model sağlayıcı kayıtları / AI provider registry. Düzenlenebilir / editable.",
+  "providers": {
+    "openai": {
+      "name": "OpenAI",
+      "base_url": "https://api.openai.com/v1",
+      "type": "openai",
+      "key_name": "openai_api_key",
+      "needs_key": true,
+      "note": "OpenAI official (gpt-4o, gpt-4o-mini, o1...)"
+    },
+    "openai_custom": {
+      "name": "OpenAI Compatible",
+      "base_url": "https://api.openai.com/v1",
+      "type": "openai",
+      "key_name": "openai_custom_api_key",
+      "needs_key": true,
+      "note": "Your own base_url + key"
+    },
+    "groq": {
+      "name": "Groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "type": "openai",
+      "key_name": "groq_api_key",
+      "needs_key": true,
+      "note": "Very fast inference (llama, mixtral)"
+    },
+    "grok": {
+      "name": "xAI",
+      "base_url": "https://api.x.ai/v1",
+      "type": "openai",
+      "key_name": "grok_api_key",
+      "needs_key": true,
+      "note": "xAI Grok (grok-2, grok-beta)"
+    },
+    "claude": {
+      "name": "Anthropic",
+      "base_url": "https://api.anthropic.com/v1",
+      "type": "anthropic",
+      "key_name": "claude_api_key",
+      "needs_key": true,
+      "note": "Claude Sonnet, Haiku, Opus"
+    },
+    "gemini": {
+      "name": "Google",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "type": "openai",
+      "key_name": "gemini_api_key",
+      "needs_key": true,
+      "note": "Gemini (OpenAI-compatible)"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "base_url": "https://api.deepseek.com/v1",
+      "type": "openai",
+      "key_name": "deepseek_api_key",
+      "needs_key": true,
+      "note": "deepseek-chat / reasoner"
+    },
+    "mistral": {
+      "name": "Mistral AI",
+      "base_url": "https://api.mistral.ai/v1",
+      "type": "openai",
+      "key_name": "mistral_api_key",
+      "needs_key": true,
+      "note": "Mistral Large / Small"
+    },
+    "together": {
+      "name": "Together AI",
+      "base_url": "https://api.together.xyz/v1",
+      "type": "openai",
+      "key_name": "together_api_key",
+      "needs_key": true,
+      "note": "Many open models"
+    },
+    "fireworks": {
+      "name": "Fireworks AI",
+      "base_url": "https://api.fireworks.ai/inference/v1",
+      "type": "openai",
+      "key_name": "fireworks_api_key",
+      "needs_key": true,
+      "note": "Fast open-model serving"
+    },
+    "openrouter": {
+      "name": "OpenRouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "type": "openai",
+      "key_name": "openrouter_api_key",
+      "needs_key": true,
+      "note": "One key, many models"
+    },
+    "perplexity": {
+      "name": "Perplexity",
+      "base_url": "https://api.perplexity.ai",
+      "type": "openai",
+      "key_name": "perplexity_api_key",
+      "needs_key": true,
+      "note": "Search-focused model"
+    },
+    "cerebras": {
+      "name": "Cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "type": "openai",
+      "key_name": "cerebras_api_key",
+      "needs_key": true,
+      "note": "Ultra fast hardware"
+    },
+    "sambanova": {
+      "name": "SambaNova",
+      "base_url": "https://api.sambanova.ai/v1",
+      "type": "openai",
+      "key_name": "sambanova_api_key",
+      "needs_key": true,
+      "note": "Fast open model"
+    },
+    "deepinfra": {
+      "name": "DeepInfra",
+      "base_url": "https://api.deepinfra.com/v1/openai",
+      "type": "openai",
+      "key_name": "deepinfra_api_key",
+      "needs_key": true,
+      "note": "Affordable open models"
+    },
+    "hyperbolic": {
+      "name": "Hyperbolic",
+      "base_url": "https://api.hyperbolic.xyz/v1",
+      "type": "openai",
+      "key_name": "hyperbolic_api_key",
+      "needs_key": true,
+      "note": "Decentralized inference"
+    },
+    "novita": {
+      "name": "Novita AI",
+      "base_url": "https://api.novita.ai/v3/openai",
+      "type": "openai",
+      "key_name": "novita_api_key",
+      "needs_key": true,
+      "note": "Affordable models"
+    },
+    "github": {
+      "name": "GitHub",
+      "base_url": "https://models.inference.ai.azure.com",
+      "type": "openai",
+      "key_name": "github_api_key",
+      "needs_key": true,
+      "note": "Models with a GitHub PAT"
+    },
+    "azure": {
+      "name": "Microsoft Azure",
+      "base_url": "https://YOUR-RESOURCE.openai.azure.com/openai/deployments/YOUR-DEPLOYMENT",
+      "type": "openai",
+      "key_name": "azure_api_key",
+      "needs_key": true,
+      "note": "Enter your azure base_url"
+    },
+    "ollama": {
+      "name": "Ollama",
+      "base_url": "http://localhost:11434/v1",
+      "type": "openai",
+      "key_name": "ollama_api_key",
+      "needs_key": false,
+      "note": "Local model, no key. Best for research: qwen2.5:32b (strong tool use)."
+    },
+    "lmstudio": {
+      "name": "LM Studio",
+      "base_url": "http://localhost:1234/v1",
+      "type": "openai",
+      "key_name": "lmstudio_api_key",
+      "needs_key": false,
+      "note": "LM Studio local server"
+    },
+    "custom_local": {
+      "name": "Local Server",
+      "base_url": "http://localhost:8000/v1",
+      "type": "openai",
+      "key_name": "custom_local_api_key",
+      "needs_key": false,
+      "note": "Your own vLLM/TGI server"
+    }
+  }
+}
