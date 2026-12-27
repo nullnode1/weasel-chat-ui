@@ -1,41 +1,92 @@
 # WeaselUI 1.0
 
-Android için ajan tabanlı sohbet, web araştırması ve proje çalışma alanı. Bir model bağlayabilir veya yalnızca internette arama yapan bir ajan oluşturabilirsiniz. Android 8.0 ve üzeri, ARM64, ARMv7 ve x86_64 desteklenir.
+WeaselUI is an agent-based chat, web research, and project workspace for Android. Connect a model or create an agent that only searches the web. Android 8.0 and above is supported on ARM64, ARMv7, and x86_64.
 
-> **Bu uygulamayı kim geliştirdi?**
+> **Who developed this app?**
 >
-> Projenin fikirleri, ürün kararları ve özellik talepleri proje sahibine aittir. Proje sahibi uygulamayı cihazında deneyip sorunları bildirdi ve geliştirmeye yön verdi. WeaselUI için yazılan özgün uygulama kodunu, arayüzü, entegrasyonları, testleri ve bu belgeleri OpenAI’ın yapay zekâ kodlama asistanı **ChatGPT / Codex** hazırladı. Proje sahibi kendisini bu kodun yazarı olarak tanıtmıyor.
+> The project's ideas, product decisions, and feature requests belong to the project owner. The project owner tested the app on their device, reported issues, and guided development. The original application code, interface, integrations, tests, and these documents for WeaselUI were prepared by OpenAI's AI coding assistant **ChatGPT / Codex**. The project owner does not present themselves as the author of this code.
 >
-> Uygulama, mevcut [Weasel Research](https://github.com/nullnode1/weasel-research) kodundan ve açık kaynak kütüphanelerden yararlanır. Bu bileşenlerin emeği kendi yazarlarına aittir. [Kaynaklar ve lisanslar](docs/KAYNAKLAR.md)
+> The app builds on the existing [Weasel Research](https://github.com/nullnode1/weasel-research) code and open-source libraries. Credit for these components belongs to their respective authors. [Sources and licenses](docs/SOURCES.md)
+>
+> The session label reported by the project owner is **GPT 6.3 Astra · Medium effort**. This label and effort level could not be independently verified.
 
-Proje sahibinin bildirdiği oturum etiketi **GPT 6.3 Astra · Medium effort**. Bu etiket ve efor düzeyi bağımsız olarak doğrulanamadı.
+## Features
 
-## İlk kullanım
+- **Agents and chat:** create multiple agents, each with its own name, photo, system prompt, model provider, and model ID.
+- **Model-less web agent:** search with Automatic, Bing, Wikipedia, or Tavily without connecting a chat model.
+- **Direct data queries:** weather via Open-Meteo and reference exchange rates via Frankfurter.
+- **Web research tools:** page reading, news feeds, site search, Wikipedia, and source evaluation.
+- **Rich responses:** Markdown tables, code blocks with copy support, and voice chat with speech recognition and text-to-speech.
+- **Projects:** file explorer and editor, ZIP import/export, static-site preview on a local HTTP server, and build artifacts.
+- **Termux and Python:** run approved Termux commands and Python scripts with user confirmation.
+- **Usage tracking:** per-agent token usage and optional cost estimates based on prices you enter.
+- **Local memory:** short preferences stored on-device and shared with the selected model when relevant.
+- **Encrypted keys:** API keys are stored on-device through Android Keystore (Vault).
+- **Localization:** Turkish plus 19 translated languages.
 
-1. GitHub Releases bölümünden yayımlanan APK’yı yükleyin veya [kaynaktan derleyin](docs/DERLEME.md).
-2. **Ajanlar → Ajan oluştur** ekranında ad girin. İsterseniz bir fotoğraf seçin.
-3. **Modelsiz web araması** açıksa arama motorunu seçip **Kaydet ve kullan** seçeneğine dokunun. Otomatik, Bing ve Vikipedi için model hesabı gerekmez. Tavily kendi API anahtarını ister.
-4. Sohbet ve dosya işlemleri için bu seçeneği kapatın. Sağlayıcı bağlayın, model kodunu doğrulayın ve ajanı kaydedin.
-5. Sohbetin üstündeki ada dokunarak kayıtlı ajanlar arasında geçiş yapın.
+## Requirements
 
-## Neler yapılabilir?
+- **Device:** Android 8.0 (API 26) or newer; ARM64, ARMv7, or x86_64.
+- **Build:** JDK 17, Python 3.11, Android SDK Platform 35, Build Tools 35.0.0, and internet access. Gradle Wrapper 8.10.2 is included in the project.
 
-- Web sayfalarını okuyun, haberleri tarayın, hava durumunu ve referans döviz kurlarını sorgulayın.
-- Markdown tablolarını görüntüleyin, kodu kopyalayın ve sesli sohbet başlatın.
-- Proje dosyalarını düzenleyin, ZIP olarak aktarın ve statik siteleri yerel olarak önizleyin.
-- Uygun araçlar kuruluysa Termux ile onayladığınız komutları çalıştırın.
-- Ajan bazında token tüketimini ve girdiğiniz fiyatlara göre tahmini maliyeti inceleyin.
+## Getting started
 
-**Gizlilik** — Modelsiz aramalar da cihazdan çıkar. Arama sorguları ilgili servise, model kullanan sohbetler seçilen sağlayıcıya gönderilir. Özel verileri göndermeden önce [güvenlik açıklamasını](SECURITY.md) okuyun.
+1. Install the APK from GitHub Releases or [build from source](docs/BUILD.md).
+2. Open **Agents → Create agent** and enter a name. You can optionally choose a photo.
+3. If **Model-less web search** is enabled, select a search engine and tap **Save and use**. Automatic, Bing, and Wikipedia do not require a model account. Tavily requires your own API key.
+4. For chat and file operations, turn off the model-less option. Connect a provider, select it in the agent form, verify the model ID, and save the agent. The provider and model fields start empty; nothing is preselected.
+5. Tap the name at the top of the chat to switch between saved agents.
 
-## Belgeler
+## Privacy and security
 
-- [Kullanım ve arama seçenekleri](docs/KULLANIM.md)
-- [Derleme ve imzalama](docs/DERLEME.md)
-- [Kod yapısı ve çeviriler](docs/MIMARI.md)
-- [Testler ve sürüm kontrol listesi](docs/TESTLER.md)
-- [1.0 sürüm notları](CHANGELOG.md)
+Model-less searches also leave the device. Search queries are sent to the relevant service, and chats that use a model are sent to the selected provider. Read the [security and privacy notes](docs/SECURITY.md) before sending sensitive data. Do not publish API keys, private chats, access tokens, or working exploit details in public issues.
 
-## Lisans
+## Building and testing
 
-[GNU GPL v3](LICENSE). Yeniden dağıtırken kullanılan üçüncü taraf bileşenlerin lisanslarını koruyun.
+Build a debug APK:
+
+```sh
+./gradlew :app:assembleDebug
+```
+
+Run the automated Python checks:
+
+```sh
+python -m pip install requests==2.34.2 beautifulsoup4==4.15.0
+python scripts/check_locales.py
+python -B tool_test.py
+python -B preview_test.py
+```
+
+See [Building and signing](docs/BUILD.md) for release instructions and [Testing](docs/TESTING.md) for the JVM test suites and the on-device release checklist. The GitHub Actions workflow in `.github/workflows/android.yml` runs the locale check, Python tests, and a debug build.
+
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `app/src/main/java/app/weasel/` | Kotlin Android application |
+| `app/src/main/python/` | Embedded Python tools and preview server |
+| `app/src/main/assets/` | Provider registry, site catalog, prompts, and locale files |
+| `docs/` | Documentation |
+| `scripts/` | Locale check and JVM test runner |
+| `*Test.kt`, `tool_test.py`, `preview_test.py` | Test programs |
+
+Application ID: `app.weasel.studio24` · Version: 1.0 (versionCode 17)
+
+## Documentation
+
+- [Usage and search options](docs/USAGE.md)
+- [Building and signing](docs/BUILD.md)
+- [Architecture and translations](docs/ARCHITECTURE.md)
+- [Testing and release checklist](docs/TESTING.md)
+- [Security and privacy](docs/SECURITY.md)
+- [Sources and attribution](docs/SOURCES.md)
+- [Changelog](docs/CHANGELOG.md)
+
+## Contributing
+
+Issues and pull requests are welcome. Do not include API keys, private chats, tokens, or exploit details in public reports. Keep the 19 locale files in sync and run `python scripts/check_locales.py` before submitting changes.
+
+## License
+
+[GNU GPL v3](LICENSE). Preserve the licenses of third-party components when redistributing: [Apache 2.0](APACHE-LICENSE), [jsoup](JSOUP-LICENSE), and [CommonMark](app/src/main/assets/commonmark-license.txt).
