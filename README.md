@@ -10,6 +10,12 @@ WeaselUI is an agent-based chat, web research, and project workspace for Android
 >
 > The session label reported by the project owner is **GPT 6.3 Astra · Medium effort**. This label and effort level could not be independently verified.
 
+## Screenshots
+
+| Chat | Chats and navigation | Agents | Projects |
+|:---:|:---:|:---:|:---:|
+| <img src="images/image_1.jpg" alt="WeaselUI chat screen" width="200"> | <img src="images/image_2.jpg" alt="WeaselUI chats and navigation" width="200"> | <img src="images/image_3.jpg" alt="WeaselUI agents screen" width="200"> | <img src="images/image_4.jpg" alt="WeaselUI projects screen" width="200"> |
+
 ## Features
 
 - **Agents and chat:** create multiple agents, each with its own name, photo, system prompt, model provider, and model ID.
@@ -68,6 +74,7 @@ See [Building and signing](docs/BUILD.md) for release instructions and [Testing]
 | `app/src/main/python/` | Embedded Python tools and preview server |
 | `app/src/main/assets/` | Provider registry, site catalog, prompts, and locale files |
 | `docs/` | Documentation |
+| `images/` | Screenshots used in the README |
 | `scripts/` | Locale check and JVM test runner |
 | `tests/` | Kotlin and Python test programs |
 
