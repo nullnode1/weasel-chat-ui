@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "出力がありません。",
   "Zaman aşımı.": "タイムアウトしました。",
   "Terminal": "ターミナル",
-  "Sağlayıcı seç.": "プロバイダーを選択。"
+  "Sağlayıcı seç.": "プロバイダーを選択。",
+  "Info": "情報",
+  "An open-source chat UI inspired by Grok's mobile app": "Grok のモバイルアプリにインスパイアされたオープンソースのチャット UI",
+  "Repository": "リポジトリ",
+  "Developer": "開発者"
 }

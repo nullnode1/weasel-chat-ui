@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "출력이 없습니다.",
   "Zaman aşımı.": "시간이 초과되었습니다.",
   "Terminal": "터미널",
-  "Sağlayıcı seç.": "제공자를 선택하세요."
+  "Sağlayıcı seç.": "제공자를 선택하세요.",
+  "Info": "정보",
+  "An open-source chat UI inspired by Grok's mobile app": "Grok 모바일 앱에서 영감을 받은 오픈 소스 채팅 UI",
+  "Repository": "저장소",
+  "Developer": "개발자"
 }

@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "आउटपुट नहीं मिला।",
   "Zaman aşımı.": "समय समाप्त।",
   "Terminal": "टर्मिनल",
-  "Sağlayıcı seç.": "प्रदाता चुनें।"
+  "Sağlayıcı seç.": "प्रदाता चुनें।",
+  "Info": "जानकारी",
+  "An open-source chat UI inspired by Grok's mobile app": "Grok के मोबाइल ऐप से प्रेरित एक ओपन-सोर्स चैट UI",
+  "Repository": "रिपॉज़िटरी",
+  "Developer": "डेवलपर"
 }

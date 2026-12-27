@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys, json, urllib.request, urllib.error
-sys.path.insert(0,str(Path(__file__).parent/'app/src/main/python'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'app/src/main/python'))
 import preview
 data={'index.html':'<p>Merhaba</p>', 'js/app.js':'console.log(42)', '.env':'TEST', 'file.py':'print(42)'}
 url=preview.start(json.dumps(data),'index.html')

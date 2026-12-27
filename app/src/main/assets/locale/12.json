@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "خروجی دریافت نشد.",
   "Zaman aşımı.": "مهلت تمام شد.",
   "Terminal": "پایانه",
-  "Sağlayıcı seç.": "یک ارائه‌دهنده انتخاب کنید."
+  "Sağlayıcı seç.": "یک ارائه‌دهنده انتخاب کنید.",
+  "Info": "اطلاعات",
+  "An open-source chat UI inspired by Grok's mobile app": "رابط کاربری چت متن‌باز با الهام از اپ موبایل Grok",
+  "Repository": "مخزن",
+  "Developer": "توسعه‌دهنده"
 }

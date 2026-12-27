@@ -1,6 +1,8 @@
 package app.weasel
 
 import android.app.*
+import android.content.Intent
+import android.net.Uri
 import android.view.*
 import android.widget.*
 import android.graphics.*
@@ -53,7 +55,18 @@ fun Main.options(){
             }
             choice(icon,key,hint){d.dismiss();category(key)}
         }
+        choice("info","Info"){d.dismiss();info()}
         place(label("WeaselUI   /   1.0",13,fog).apply{pad(12,14)})
+    }
+}
+private fun Main.openLink(url:String){
+    runCatching{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}.onFailure{notice("İşlem gerçekleştirilemedi.")}
+}
+fun Main.info(){
+    panel("Info"){d->
+        place(label("An open-source chat UI inspired by Grok's mobile app",15,fog).apply{pad(12,10)})
+        choice("code","Repository","github.com/nullnode1/weasel-chat-ui"){d.dismiss();openLink("https://github.com/nullnode1/weasel-chat-ui")}
+        choice("user","Developer","github.com/nullnode1"){d.dismiss();openLink("https://github.com/nullnode1")}
     }
 }
 val efforts=listOf("Varsayılan","Düşük","Orta","Yüksek")

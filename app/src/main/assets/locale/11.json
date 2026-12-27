@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "لم تصل مخرجات.",
   "Zaman aşımı.": "انتهت المهلة.",
   "Terminal": "الطرفية",
-  "Sağlayıcı seç.": "اختر مزودًا."
+  "Sağlayıcı seç.": "اختر مزودًا.",
+  "Info": "معلومات",
+  "An open-source chat UI inspired by Grok's mobile app": "واجهة دردشة مفتوحة المصدر مستوحاة من تطبيق Grok للهواتف المحمولة",
+  "Repository": "المستودع",
+  "Developer": "المطوّر"
 }

@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Geen uitvoer.",
   "Zaman aşımı.": "Time-out.",
   "Terminal": "Terminal",
-  "Sağlayıcı seç.": "Kies een provider."
+  "Sağlayıcı seç.": "Kies een provider.",
+  "Info": "Info",
+  "An open-source chat UI inspired by Grok's mobile app": "Een open-source chatinterface geïnspireerd op Groks mobiele app",
+  "Repository": "Repository",
+  "Developer": "Ontwikkelaar"
 }

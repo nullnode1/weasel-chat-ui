@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Нет вывода.",
   "Zaman aşımı.": "Время истекло.",
   "Terminal": "Терминал",
-  "Sağlayıcı seç.": "Выберите провайдера."
+  "Sağlayıcı seç.": "Выберите провайдера.",
+  "Info": "Информация",
+  "An open-source chat UI inspired by Grok's mobile app": "Открытый интерфейс чата, вдохновлённый мобильным приложением Grok",
+  "Repository": "Репозиторий",
+  "Developer": "Разработчик"
 }

@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Brak danych wyjściowych.",
   "Zaman aşımı.": "Upłynął limit czasu.",
   "Terminal": "Terminal",
-  "Sağlayıcı seç.": "Wybierz dostawcę."
+  "Sağlayıcı seç.": "Wybierz dostawcę.",
+  "Info": "Informacje",
+  "An open-source chat UI inspired by Grok's mobile app": "Interfejs czatu open source inspirowany aplikacją mobilną Groka",
+  "Repository": "Repozytorium",
+  "Developer": "Deweloper"
 }

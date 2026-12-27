@@ -54,8 +54,8 @@ Run the automated Python checks:
 ```sh
 python -m pip install requests==2.34.2 beautifulsoup4==4.15.0
 python scripts/check_locales.py
-python -B tool_test.py
-python -B preview_test.py
+python -B tests/tool_test.py
+python -B tests/preview_test.py
 ```
 
 See [Building and signing](docs/BUILD.md) for release instructions and [Testing](docs/TESTING.md) for the JVM test suites and the on-device release checklist. The GitHub Actions workflow in `.github/workflows/android.yml` runs the locale check, Python tests, and a debug build.
@@ -69,7 +69,7 @@ See [Building and signing](docs/BUILD.md) for release instructions and [Testing]
 | `app/src/main/assets/` | Provider registry, site catalog, prompts, and locale files |
 | `docs/` | Documentation |
 | `scripts/` | Locale check and JVM test runner |
-| `*Test.kt`, `tool_test.py`, `preview_test.py` | Test programs |
+| `tests/` | Kotlin and Python test programs |
 
 Application ID: `app.weasel.studio24` · Version: 1.0 (versionCode 17)
 

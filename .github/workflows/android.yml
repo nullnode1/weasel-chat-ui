@@ -25,6 +25,6 @@ jobs:
       - run: python -m pip install requests==2.34.2 beautifulsoup4==4.15.0
       - run: |
           python scripts/check_locales.py
-          python -B tool_test.py
-          python -B preview_test.py
+          python -B tests/tool_test.py
+          python -B tests/preview_test.py
       - run: bash gradlew --no-daemon :app:assembleDebug

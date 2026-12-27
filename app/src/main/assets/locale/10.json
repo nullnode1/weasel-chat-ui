@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Немає виводу.",
   "Zaman aşımı.": "Час вичерпано.",
   "Terminal": "Термінал",
-  "Sağlayıcı seç.": "Виберіть провайдера."
+  "Sağlayıcı seç.": "Виберіть провайдера.",
+  "Info": "Інформація",
+  "An open-source chat UI inspired by Grok's mobile app": "Відкритий інтерфейс чату, натхненний мобільним застосунком Grok",
+  "Repository": "Репозиторій",
+  "Developer": "Розробник"
 }

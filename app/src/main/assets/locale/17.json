@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Çıxış alınmadı.",
   "Zaman aşımı.": "Vaxt bitdi.",
   "Terminal": "Terminal",
-  "Sağlayıcı seç.": "Provayder seçin."
+  "Sağlayıcı seç.": "Provayder seçin.",
+  "Info": "Məlumat",
+  "An open-source chat UI inspired by Grok's mobile app": "Grok-un mobil tətbiqindən ilhamlanmış açıq mənbəli söhbət interfeysi",
+  "Repository": "Repozitoriya",
+  "Developer": "Tərtibatçı"
 }

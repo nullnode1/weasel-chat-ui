@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Inga utdata.",
   "Zaman aşımı.": "Tidsgränsen nåddes.",
   "Terminal": "Terminal",
-  "Sağlayıcı seç.": "Välj en leverantör."
+  "Sağlayıcı seç.": "Välj en leverantör.",
+  "Info": "Info",
+  "An open-source chat UI inspired by Grok's mobile app": "Ett öppen källkods-chattgränssnitt inspirerat av Groks mobilapp",
+  "Repository": "Kodförråd",
+  "Developer": "Utvecklare"
 }

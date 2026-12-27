@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "Aucune sortie reçue.",
   "Zaman aşımı.": "Délai dépassé.",
   "Terminal": "Terminal",
-  "Sağlayıcı seç.": "Choisir un fournisseur."
+  "Sağlayıcı seç.": "Choisir un fournisseur.",
+  "Info": "Infos",
+  "An open-source chat UI inspired by Grok's mobile app": "Une interface de chat open source inspirée de l’application mobile de Grok",
+  "Repository": "Dépôt",
+  "Developer": "Développeur"
 }

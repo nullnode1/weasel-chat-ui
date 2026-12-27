@@ -2,13 +2,13 @@
 
 ## Automated checks
 
-Run from the repository root with Python 3.11:
+Test sources live in `tests/`. Run from the repository root with Python 3.11:
 
 ```sh
 python -m pip install requests==2.34.2 beautifulsoup4==4.15.0
 python scripts/check_locales.py
-python -B tool_test.py
-python -B preview_test.py
+python -B tests/tool_test.py
+python -B tests/preview_test.py
 ```
 
 The locale check validates base row widths, keys across the 19 JSON files, empty values, and hard-coded Turkish menu labels. It does not measure translation quality or the language of model responses.

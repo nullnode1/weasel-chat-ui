@@ -393,5 +393,9 @@
   "Çıktı alınamadı.": "未收到输出。",
   "Zaman aşımı.": "已超时。",
   "Terminal": "终端",
-  "Sağlayıcı seç.": "选择提供商。"
+  "Sağlayıcı seç.": "选择提供商。",
+  "Info": "信息",
+  "An open-source chat UI inspired by Grok's mobile app": "受 Grok 移动应用启发的开源聊天界面",
+  "Repository": "仓库",
+  "Developer": "开发者"
 }

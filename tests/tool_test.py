@@ -1,6 +1,6 @@
 from pathlib import Path
 import tempfile, json,sys
-base=Path(__file__).parent/'app/src/main'
+base=Path(__file__).resolve().parents[1]/'app/src/main'
 sys.path.insert(0,str(base/'python'))
 import mobile as m
 from tools import web_search
