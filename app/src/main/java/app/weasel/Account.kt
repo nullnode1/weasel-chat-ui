@@ -60,7 +60,7 @@ fun Main.languagePanel(app:Boolean){
     panel(if(app)"Uygulama dili" else "Yanıt dili"){d->
         (if(app)languages else replyNames).forEachIndexed{i,v->
             choice("globe",v,selected=ui.getInt(key,0)==i){
-                if(app && (job!=null || running!=null))return@choice notice("Önce yanıtın bitmesini bekle.")
+                if(app && job!=null)return@choice notice("Önce yanıtın bitmesini bekle.")
                 ui.edit().putInt(key,i).apply()
                 d.dismiss()
                 if(app){storeDraft();recreate()}else account()
@@ -71,7 +71,6 @@ fun Main.languagePanel(app:Boolean){
 fun Main.deletion(){
     panel("Sohbetleri sil"){d->
         fun confirm(all:Boolean){
-            if(running!=null && (all || workChat==this@deletion.id))return notice("Önce etkin projeyi durdur.")
             d.dismiss()
             panel(if(all)"Tüm sohbetleri sil?" else "Bu sohbeti sil?"){confirm->
                 place(label("Mesajlar ve ilgili taslaklar cihazdan silinir. Bu işlem geri alınamaz.",15,fog).apply{pad(10,14)})

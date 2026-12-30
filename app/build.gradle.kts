@@ -4,6 +4,7 @@ plugins {
     id("com.chaquo.python") version "16.1.0"
 }
 android {
+    buildFeatures { buildConfig = true }
     namespace = "app.weasel.studio24"
     compileSdk = 35
     packaging.resources.merges += "META-INF/LICENSE.txt"
@@ -12,8 +13,8 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         minSdk = 26
         targetSdk = 34
-        versionCode = 17
-        versionName = "1.0"
+        versionCode = 18
+        versionName = "1.0.2"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8

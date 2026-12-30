@@ -9,10 +9,6 @@ import java.io.File
 // Android owns lifecycle and secrets. The adapter receives only a tool and its arguments.
 object Original {
     private var module:PyObject?=null
-    @Synchronized fun preview(ctx:Context,files:JSONObject,path:String):String{
-        if(!Python.isStarted())Python.start(AndroidPlatform(ctx.applicationContext))
-        return Python.getInstance().getModule("preview").callAttr("start",files.toString(),path).toString()
-    }
     @Synchronized fun invoke(ctx:Context,name:String,args:JSONObject):String{
         if(module==null){
             if(!Python.isStarted())Python.start(AndroidPlatform(ctx.applicationContext))

@@ -5,17 +5,6 @@ import org.json.*
 import java.io.File
 
 fun main(args:Array<String>) {
-    val tree=JSONObject().put("src/main.kt","hi").put("src/ui/a.kt","ok").put("README","notes")
-    val mirrored=transformFiles(tree,"src/","lib",true)
-    check(mirrored.length()==5 && mirrored.getString("lib/ui/a.kt")=="ok" && tree.length()==3)
-    val renamed=transformFiles(mirrored,"lib/","dst")
-    val single=transformFiles(renamed,"README","notes.txt")
-    check(transformFiles(single,"dst/",null).length()==3)
-    check(runCatching{transformFiles(tree,"src/","src/sub",true)}.isFailure)
-    check(runCatching{transformFiles(tree,"README","../x")}.isFailure)
-    check(runCatching{transformFiles(tree,"README","src/main.kt")}.isFailure)
-    check(parentPath("src/ui/")=="src/")
-    println("Explorer OK")
     if(args.isNotEmpty()) {
         val hits=results(File(args[0]).readText())
         check(hits.isNotEmpty())
@@ -33,6 +22,7 @@ fun main(args:Array<String>) {
     check(relevant("GTA 6 çıktı mı?", Hit("Grand Theft Auto VI","https://example.com","")))
     check(alternative("GTA 6")=="GTA VI")
     val items=parseExport("# Weasel\r\n\r\n## Sen\r\n\r\nMerhaba\r\n\r\n## Weasel\r\n\r\nSelam!\r\n\r\n## Sen\r\nTekrar")
+    check(parseExport("## Sen\nMerhaba\n## WeaselUI\nSelam").getJSONObject(1).getString("role")=="assistant")
     check(items.length()==3 && items.getJSONObject(1).getString("content")=="Selam!")
     check(retryOf(items,"Tekrar") && !retryOf(items,"Yeni mesaj"))
     check(runCatching{parseExport("# random file")}.isFailure)
@@ -45,28 +35,15 @@ fun main(args:Array<String>) {
     check(recordUsage(state,event,"2027-01").optLong("tokens")==0L)
     check(safeReply("<think>test</think>OK")=="OK")
     println("Markdown import, retry, HTTP 429, usage and rollover OK")
-    val src=proposals("test\n```file:src/hello.kt\nfun main() = Unit\n```\n```file:assets/main.css\nbody{}\n```\n```file:../bad\nunsafe\n```")
-    check(src.size==2 && src["src/hello.kt"]=="fun main() = Unit\n")
-    for(bad in listOf("/a","..","a//b","a/../b","C:/test","foo\\bar")) check(!validPath(bad))
-    val zip=java.io.ByteArrayOutputStream()
-    zipProject(JSONObject(src),zip)
-    java.util.zip.ZipInputStream(zip.toByteArray().inputStream()).use{
-        repeat(2){_->
-            val name=it.nextEntry.name
-            check(it.readBytes().decodeToString()==src[name])
-        }
-        check(it.nextEntry==null)
-    }
     val prompt="Gta 6 çıktı mı?"
     check(needsWeb(prompt) && needsWeb("Gta6 cikti mi") && !needsWeb("Merhaba, nasılsın?"))
     check(!relevant(prompt,Hit("GTA V · 6 tips","https://example.com/guide","")))
     check(queryKey("GTA 6?")==queryKey("gta 6"))
     check(evidenceExcerpt(prompt,"x".repeat(3200)+" GTA VI now available").contains("now available"))
-    check(runCatching{tasks("""{"tasks":[{"action":"build","path":"build.sh","output":"../app.apk"}]}""")}.isFailure)
     val portal=Hit("GTA 6","https://example.org/","General site")
     val news=Hit("GTA VI official release date","https://example.net/news/launch","release date")
     check(rankWeb(prompt,listOf(portal,news,news))==listOf(news,portal))
-    println("Provider default, project proposals, safe paths, ZIP contents and release search ranking OK")
+    println("Search ranking OK")
     val md=Markdown.parse("# Header\n\n| A | B |\n|---|---|\n| **A** | B |\n\n- [x] ~~done~~\n\n```python\nprint(1)\n```")
     val kinds=mutableListOf<String>()
     fun walk(node:org.commonmark.node.Node){
@@ -75,13 +52,7 @@ fun main(args:Array<String>) {
     }
     walk(md)
     check(kinds.containsAll(listOf("Heading","TableBlock","StrongEmphasis","TaskListItemMarker","Strikethrough","FencedCodeBlock"))){kinds}
-    val files=JSONObject().put("src/hello world.py","import helper; print(helper.n)").put("src/helper.py","n=42")
-    val proc=ProcessBuilder(listOf("python3")+pythonArgs(files,"src/hello world.py")).apply{environment()["HOME"]=File(".").absolutePath}.start()
-    val lines=proc.inputStream.bufferedReader().readLines()
-    check(proc.waitFor()==0 && lines.last()=="42")
-    File(lines.first()).takeIf{it.name.startsWith("weasel-") && it.canonicalFile.parentFile==File(".").canonicalFile}?.deleteRecursively()
-    check(runCatching{pythonArgs(files,"../bad.py")}.isFailure)
-    println("GFM tables, tasks, nested styles and project Python execution OK")
+    println("GFM tables, tasks, nested styles OK")
     check(stablePreference("Tasarım öğreniyorum."))
     check(!stablePreference("Hatırla API key 5432"))
     check(!stablePreference("Selam!"))
@@ -92,8 +63,6 @@ fun main(args:Array<String>) {
     use.getJSONObject("usage").put("cost",0.25)
     charge(money,use,1.0,2.0)
     check(money.getDouble("cost")==0.25 && money.getDouble("estimate")==0.0007)
-    check(runCatching{tasks("""{"tasks":[{"action":"python","path":"../x.py"}]}""")}.isFailure)
-    check(!usable(JSONObject().put("src/main.kt",""),"src"))
     for(source in listOf("wiki","bing")){
         val search=Research(null,"normal",""){}
         search.backend=source
@@ -105,25 +74,7 @@ fun main(args:Array<String>) {
         search.run("Sample",JSONArray(),"")
         check(selected==source)
     }
-    println("Search, preferences, billing, paths OK")
-    val stub=HttpServer.create(InetSocketAddress("127.0.0.1",0),0)
-    val replies=java.util.ArrayDeque(listOf("", """{"tasks":[{"action":"write","path":"index.html","goal":"Home"},{"action":"write","path":"a.js","goal":"Script"},{"action":"preview","path":"index.html","goal":"Serve"}]}""","<h1>Hello</h1>","console.log(1)","Site hazır."))
-    stub.createContext("/"){ex->
-        ex.requestBody.readBytes()
-        val content=replies.removeFirst()
-        val bytes=JSONObject().put("choices",JSONArray().put(JSONObject().put("message",msg("assistant",content)))).toString().toByteArray()
-        ex.sendResponseHeaders(200,bytes.size.toLong())
-        ex.responseBody.use{it.write(bytes)}
-    }
-    stub.start()
-    try{
-        val runner=Research(Model("http://127.0.0.1:"+stub.address.port,"agent","",false),"chat",""){}
-        var writes=0
-        runner.planner=Planner(JSONObject(),{writes++;true},{fs,path->check(fs.getString(path)=="<h1>Hello</h1>" && fs.has("a.js"));"test"},{_,_->error("unexpected")})
-        check(runner.run("Make site",JSONArray(),"").endsWith("Site hazır."))
-        check(writes==2 && runner.planner!!.previewPath=="index.html" && replies.isEmpty())
-        println("Empty-response retry, planned project writes and preview dispatch OK")
-    }finally{stub.stop(0)}
+    println("Search, preferences, billing OK")
     val server=HttpServer.create(InetSocketAddress("127.0.0.1",0),0)
     var calls=0
     var fallback=false

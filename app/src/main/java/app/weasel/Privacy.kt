@@ -38,7 +38,7 @@ fun Main.exportOriginal(url:String="",content:String=""){
     notice("Belge hazırlanıyor…")
     thread{
         val text=runCatching {
-            val args=if(url.isEmpty())JSONObject().put("content",content).put("topic","Weasel") else JSONObject().put("url",url)
+            val args=if(url.isEmpty())JSONObject().put("content",content).put("topic","WeaselUI") else JSONObject().put("url",url)
             Original.invoke(applicationContext,if(url.isEmpty())"save_report" else "snapshot_page",args)
         }.getOrNull()
         runOnUiThread {

@@ -27,7 +27,7 @@ The debug package is generated at `app/build/outputs/apk/debug/app-debug.apk`. T
 4. Verify the signature with `apksigner verify --verbose --print-certs FILE.apk` in Android Build Tools. Test the package on a clean install and over a suitable older version.
 5. Tag the same sources as the published APK. Share the APK and its SHA-256 value in GitHub Releases.
 
-**Signing continuity** — The prepared 1.0 APK uses the same development key as the private 2.4 package. The signing key is not in the repository. For long-term public distribution, sign the first public package with a key under your control. If you use a different key, you cannot update the old installation directly. Back up first. Android expects the same signature and an increasing `versionCode` on every update.
+**Signing continuity** — WeaselUI 1.0.2 uses a new release key. It cannot be installed over the 1.0 build signed with the old key. Export chats and project files from the old app before uninstalling it. Uninstalling removes local data. Keep the release key private and use it with a higher version code for future updates.
 
 ## GitHub Actions
 

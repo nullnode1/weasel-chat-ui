@@ -72,7 +72,9 @@ fun Main.agentOptions(
     parent.place(label("Otomatik motor seçimi birden fazla kaynağı tarar. Ne zaman arama yapılacağını sohbet modu belirler.",13,fog).apply{pad(9,8)})
     val advanced=parent.childCount
     picker("Araştırma sınırı","listrows","rounds",listOf("3 araç turu","6 araç turu","9 araç turu","12 araç turu"),listOf(3,6,9,12),3*(ui.getInt("depth",2)+1))
-    for((key,title) in listOf("automation" to "Proje ajanı","sources" to "Ek kaynakları göster")){
+    run {
+        val key="sources"
+        val title="Ek kaynakları göster"
         val line=row().apply{pad(8,2)}
         val control=Switch(this).apply{isChecked=obj.optBoolean(key,opt(key))}
         draft.put(key,control.isChecked)

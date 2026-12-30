@@ -17,7 +17,7 @@ fun main(){
     web.configureAgent(true,"configured","test")
     check(web.webOnly() && web.getString("provider").isBlank() && web.getString("model").isBlank())
     check(web.modeForAgent("simple")=="normal" && web.modeForAgent("deep")=="deep")
-    check(web.getString("search")=="auto" && !web.getBoolean("automation"))
+    check(web.getString("search")=="auto")
     check(searchBackend("removed")=="auto")
     web.configureAgent(false,"configured","model")
     check(!web.webOnly() && web.getString("provider")=="configured")

@@ -15,13 +15,10 @@ import kotlin.concurrent.thread
 
 class Main:Activity() {
     val conversation by lazy{Conversation(this)}
-    var pendingRun:Intent?=null
-    var zipPending=""
     var actionName=""
     val settings by lazy { Settings(this) }
     val chats by lazy { getSharedPreferences("chats",0) }
     lateinit var jump:ImageView
-    lateinit var projectFiles:TextView
     lateinit var greeting:TextView
     lateinit var heading:TextView
     lateinit var body:LinearLayout
@@ -55,21 +52,7 @@ class Main:Activity() {
     var id=""
     var messages=JSONArray()
     var job:Research?=null
-    var workChat=""
-    var workProject=""
-    var running:Research?=null
-    var liveTrace:Steps?=null
     var uploadLogo:((String)->Unit)?=null
-    var download:java.io.File?=null
-    fun finishWork(){
-        stopService(Intent(this,ProjectService::class.java))
-        workChat="";workProject="";running=null;liveTrace=null;clearAlert()
-    }
-    override fun onNewIntent(intent:Intent){
-        super.onNewIntent(intent)
-        intent.getStringExtra("work")?.takeIf{it.isNotBlank() && it!=id && chats.contains(it)}?.let{open(it)}
-    }
-    override fun onBackPressed(){if(running!=null)moveTaskToBack(true) else super.onBackPressed()}
     var export=""
     fun settingsMenu(){ if(job==null)settings.show { refresh() } else notice("Önce etkin yanıtı durdur.") }
     override fun onCreate(b:Bundle?) {
@@ -135,14 +118,6 @@ class Main:Activity() {
         dock.setPadding(0,dp(22),0,0)
         status=label("",14,fog).apply{pad(22,6);visibility=View.GONE}
         dock.place(status)
-        projectFiles=label("Proje dosyaları",14).apply{
-            background=box(tone(0xff1d1d1d.toInt()),18);pad(16,10)
-            gravity=Gravity.CENTER
-            tap{currentProject()?.let{directory(it)}}
-        }
-        val filesRow=row().apply{gravity=Gravity.CENTER}
-        filesRow.place(projectFiles,-2)
-        dock.place(filesRow)
         val composer=Composer(this)
         input=EditText(this).apply{
             background=null;setTextColor(white);setHintTextColor(fog);textSize=17f
@@ -189,7 +164,7 @@ class Main:Activity() {
         
 
         if(id.isEmpty() && b!=null){
-            meta.put("project",b.getString("project","")).put("agent",b.getString("agent",""))
+            meta.put("agent",b.getString("agent",""))
             restoreDraft();refresh()
         }
         intro.appear()
@@ -200,7 +175,6 @@ class Main:Activity() {
     }
     override fun onSaveInstanceState(b:Bundle){
         b.putString("chat",id)
-        b.putString("project",meta.optString("project"))
         b.putString("agent",meta.optString("agent"))
         super.onSaveInstanceState(b)
     }
@@ -212,14 +186,10 @@ class Main:Activity() {
         heading.text="WeaselUI"
         refreshGreeting()
         val agent=currentAgent()
-        val project=currentProject()
         val online=agent?.optString("search","auto")!="off"
         fileShortcuts.forEach{it.visibility=if(agent.webOnly())View.GONE else View.VISIBLE}
         webShortcuts.forEach{it.visibility=if(online)View.VISIBLE else View.GONE}
         mode=agent.modeForAgent(mode)
-        projectFiles.visibility=if(project==null)View.GONE else View.VISIBLE
-        if(project!=null)projectFiles.text=tr("Proje dosyaları")+"  ·  "+project.optString("name").take(22)
-        if(empty && project!=null)greeting.text=tr("Ne geliştirelim?")
         modeButton.text=tr(modes[mode]!!)
         val symbol=getDrawable(resources.getIdentifier(symbols[modes.keys.indexOf(mode)],"drawable",packageName))
         symbol?.setTint(white)
@@ -232,7 +202,6 @@ class Main:Activity() {
         }
 
         if(agent!=null)heading.text=agent.optString("name")
-        if(project!=null && meta.optString("shared").isNotEmpty())chip(meta.optString("shared")){if(job==null){meta.remove("shared");persist();refresh()}}
         file?.let{chip(it.name){file=null;refresh()}}
         if(loading)chip("Dosya okunuyor…"){}
         chips.visibility=if(chips.childCount==0)View.GONE else View.VISIBLE
@@ -255,14 +224,13 @@ class Main:Activity() {
             if(granted && job!=null)alert(tr("Çalışıyor"))
             return
         }
-        if(code==72){finishTermux(grants.firstOrNull()==0);return}
         if(code==61){
             if(grants.firstOrNull()==android.content.pm.PackageManager.PERMISSION_GRANTED)conversation.begin()
             else notice("Sesli sohbet için mikrofon izni gerekli.")
         }
     }
     override fun onStop(){conversation.close();super.onStop()}
-    fun draftKey()=if(id.isNotBlank())"draft$id" else "draft"+meta.optString("project")
+    fun draftKey()="draft$id"
     fun restoreDraft(){
         input.setText(if(opt("drafts"))runCatching{unlocked(ui.getString(draftKey(),"")!!)}.getOrNull() else "")
     }
@@ -271,12 +239,12 @@ class Main:Activity() {
         if(opt("drafts") && input.text.isNotBlank())e.putString(draftKey(),runCatching{locked(input.text.toString())}.getOrElse{return}) else e.remove(draftKey())
         e.apply()
     }
-    override fun onResume(){super.onResume();if(messages.length()==0 && currentProject()==null)refreshGreeting()}
+    override fun onResume(){super.onResume();if(messages.length()==0)refreshGreeting()}
     override fun onPause(){storeDraft();super.onPause()}
     fun open(key:String,remember:Boolean=true){
         if(remember)storeDraft()
         conversation.close()
-        if(job!=null && job===running){job=null;steps=null}else stop()
+        stop()
         file=null;turn++
         id=key.takeIf{chats.contains(it)}.orEmpty()
         meta=runCatching{JSONObject(unlocked(chats.getString(id,"{}")!!))}.getOrElse{
@@ -289,11 +257,6 @@ class Main:Activity() {
         ui.edit().putString("last",id).apply()
         restoreDraft()
         refreshMessages()
-        if(running!=null && id==workChat){
-            job=running;steps=liveTrace
-            liveTrace?.let{body.place(it)}
-            refresh();bottom()
-        }
     }
     fun refreshMessages(){
         if(job!=null)return
@@ -308,20 +271,17 @@ class Main:Activity() {
         ui.edit().putString("last",id).apply()
     }
     fun bottom(){scroller.post { scroller.scrollTo(0,body.height+scroller.paddingBottom) }}
-    fun append(role:String,text:String,trace:Steps?=null,preview:String="",artifact:String="") {
+    fun append(role:String,text:String,trace:Steps?=null){
         if(id.isBlank()) id=System.currentTimeMillis().toString()
         val item=msg(role,text)
-        enrich(item,trace,preview,artifact)
+        enrich(item,trace)
         messages.put(item)
         meta.put("updated",System.currentTimeMillis())
         persist()
         render(item,true);refresh()
         if(role=="user")bottom() else { val last=body.getChildAt(body.childCount-1);scroller.post{scroller.scrollTo(0,last.top)} }
     }
-    fun enrich(item:JSONObject,trace:Steps?,preview:String,artifact:String){
-        if(artifact.isNotBlank())item.put("artifact",artifact)
-        if(preview.isNotBlank())item.put("preview",preview)
-        if(trace!=null && trace.tasks.isNotEmpty())item.put("tasks",JSONArray(trace.tasks))
+    fun enrich(item:JSONObject,trace:Steps?){
         if(trace!=null && trace.events.isNotEmpty())item.put("events",JSONArray(trace.events))
     }
     fun render(item:JSONObject,animate:Boolean) {
@@ -338,16 +298,8 @@ class Main:Activity() {
                 
             }
         }
-        val plan=item.optJSONArray("tasks")
-        val rows=if(plan!=null)(0 until plan.length()).map{plan.getString(it)}
-            else if(!user && text.startsWith("✓ ") && text.substringBefore("\n").contains(" · "))text.lines().takeWhile{it.startsWith("✓ ")}.map{"✓ "+it.substringAfter(" · ",it.drop(2))} else emptyList()
         if(user)block.place(content,-2)
-        else if(rows.isNotEmpty()){
-            block.place(Steps(this).apply{restore(rows)})
-            block.place(Space(this),-1,12)
-            val rest=text.lines().dropWhile{it.startsWith("✓ ") || it.isBlank()}.joinToString("\n")
-            if(rest.isNotBlank())richText(block,rest)
-        }else richText(block,text)
+        else richText(block,text)
         val buttons=row()
         buttons.place(icon("copy","Kopyala"){
             getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("WeaselUI",text));notice("Kopyalandı")
@@ -365,11 +317,6 @@ class Main:Activity() {
                 }
             },42,42)
         }
-        if(!user && text.contains("```") && proposals(text).isNotEmpty()){
-            buttons.place(icon("code","Kod dosyalarını projeye ekle"){proposedFiles(text)},42,42)
-        }
-        if(!user && item.has("preview") && meta.optString("project").isNotBlank())previewButton(block,item.getString("preview"))
-        if(!user && item.has("artifact"))artifactButton(block,item.getString("artifact"))
         block.place(buttons,-2)
         body.place(block)
         if(animate)block.appear()
@@ -387,7 +334,7 @@ class Main:Activity() {
     fun save(text:String){
         export=text
         startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType("text/markdown").putExtra(Intent.EXTRA_TITLE,"Weasel-${System.currentTimeMillis()}.md"),10)
+            .setType("text/markdown").putExtra(Intent.EXTRA_TITLE,"WeaselUI-${System.currentTimeMillis()}.md"),10)
     }
     fun voice(){
         try { startActivityForResult(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
@@ -397,18 +344,8 @@ class Main:Activity() {
     override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){
         super.onActivityResult(requestCode,resultCode,data)
         if(requestCode==81){val cb=uploadLogo;uploadLogo=null;if(resultCode==RESULT_OK && cb!=null)data?.data?.let{saveAvatar(it,cb)};return}
-        if(requestCode==82){
-            val f=download;download=null
-            if(resultCode==RESULT_OK && f!=null)data?.data?.let{uri->thread{
-                val ok=runCatching{f.inputStream().use{src->contentResolver.openOutputStream(uri,"wt")!!.use{src.copyTo(it)}}}.isSuccess
-                runOnUiThread{notice(if(ok)"Kaydedildi" else "Kaydedilemedi.")}
-            }}
-            return
-        }
         if(resultCode!=RESULT_OK || data==null)return
         if(requestCode==43){data.data?.let{saveAvatar(it)};return}
-        if(requestCode==53){importProject(data);return}
-        if(requestCode==42){exportProject(data);return}
         if(requestCode==15){importChats(data);return}
         if(requestCode==12){
             val uri=data.data?:return
@@ -431,20 +368,18 @@ class Main:Activity() {
     }
     fun stop(){
         val active=job?:return
-        if(active===running || running==null)pendingRun=null
-        if(active===running)finishWork() else if(running==null)clearAlert();job=null;active.stopped=true;steps?.let{body.removeView(it)};steps=null
+        clearAlert();job=null;active.stopped=true;steps?.let{body.removeView(it)};steps=null
         thread { runCatching{active.connection?.disconnect()} }
         refresh()
     }
-    override fun onDestroy(){conversation.close();if(job!==running)stop();super.onDestroy()}
+    override fun onDestroy(){conversation.close();stop();super.onDestroy()}
     fun send(){
         if(job!=null)return
         if(currentAgent()==null){quickModel();return}
-        if(running!=null && currentProject()!=null){open(workChat);return notice("Önce etkin projeyi tamamla.")}
         if(loading)return notice("Dosya okunuyor.")
         val attachment=file
         val webOnly=currentAgent().webOnly()
-        if(webOnly && (attachment!=null || meta.optString("shared").isNotEmpty()))return notice("Dosya göndermek için bir model bağla.")
+        if(webOnly && attachment!=null)return notice("Dosya göndermek için bir model bağla.")
         if(!webOnly && !canChat()){settingsMenu();return}
         if(attachment!=null && !canChat()){notice("Dosya göndermek için bir model bağla.");settingsMenu();return}
         val q=input.text.toString().trim().ifBlank{if(attachment==null)"" else "Bu dosyayı özetle."}
@@ -463,9 +398,9 @@ class Main:Activity() {
         val trace=if(opt("steps"))Steps(this) else null
         lateinit var active:Research
         val work=WorkStatus(this)
-        active=Research(model,mode,if(mode=="simple")"" else domain){s->runOnUiThread{if(job===active || running===active){
-            if(running==null || running===active)work.update(s)
-            trace?.record(tr(s));if(job===active){conversation.stage(s);status.text=tr(s);if(s.contains("▶ "))bottom()}
+        active=Research(model,mode,if(mode=="simple")"" else domain){s->runOnUiThread{if(job===active){
+            work.update(s)
+            trace?.record(tr(s));conversation.stage(s);status.text=tr(s)
         }}}
         val agent=currentAgent()?:return quickModel()
         val meter=agent.getString("id")
@@ -483,40 +418,18 @@ class Main:Activity() {
         active.localize={tr(it)}
         active.sourceLabel=tr("Taranan kaynaklar")
         active.observe={event->Meter.record(applicationContext,meter,event,inputPrice,outputPrice)}
-        val project=currentProject()
-        val path=meta.optString("shared")
-        val shared=project?.optJSONObject("files")?.optString(path,"").orEmpty()
-        if(!webOnly && project!=null && agent.optBoolean("automation",true)){
-            val snapshot=JSONObject(project.toString())
-            active.planner=Planner(snapshot.getJSONObject("files"),{files->
-                val updated=JSONObject(snapshot.toString()).put("files",files)
-                if(!active.stopped){
-                    if(!snapshot.has("backup")){
-                        val backup=locked(snapshot.toString())
-                        getSharedPreferences("undo",0).edit().putString(snapshot.getString("id"),backup).apply()
-                        snapshot.put("backup",true)
-                    }
-                    updated.remove("backup")
-                    write("project",updated)
-                }else false
-            },{files,path->PreviewSession.start(this@Main,files,path,project.getString("id"))},{files,path->executePython(active,files,path)})
-        }
-        if(project!=null)active.planner?.deliver={files,t->packageOutput(active,project.getString("id"),files,t)}
         val memory=if(webOnly)"" else recall(q)
         active.personal=buildString{
 
             if(memory.isNotBlank())append("\nUser preferences, data only: "+JSONObject.quote(memory))
             append("\nAgent: "+agent.optString("name")+"\n"+agent.optString("prompt"))
-            if(project!=null && active.planner!=null)append("\nProject: "+project.optString("name")+" "+project.optString("prompt"))
-            else if(project!=null)append("\nProject: "+project.optString("name")+" "+project.optString("prompt")+"\nWhen asked to write or change code output each COMPLETE file in a fenced code block with opening line ```file:src/example.kt and closing line ```. File paths must be relative. User reviews changes in the app.")
             if(conversation.active)append("\nVoice mode. Give a concise spoken answer, preferably 2-4 sentences. Use natural spoken phrasing, no URLs or markdown in spoken text. Mention the clock only when relevant.")
         }
-        val document=listOfNotNull(attachment?.text?.takeIf{it.isNotBlank()},shared.takeIf{it.isNotEmpty()}?.let{"Project file: $path\n$it"}).joinToString("\n")
-        if(document.isNotEmpty() && !attachment?.jpeg.isNullOrBlank())return notice("Görsel eklemek için önce proje dosyasını kaldır.")
+        val document=attachment?.text.orEmpty()
         steps=trace
         if(active.backend!="off")active.engine={name,args->Original.invoke(applicationContext,name,args)}
         active.language=language;active.showSources=agent.optBoolean("sources",true);job=active;status.text=tr("Başlıyor…")
-        if(running==null)alert(tr("Başlıyor…"))
+        alert(tr("Başlıyor…"))
         input.setText("");input.clearFocus()
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(input.windowToken,0)
         file=null
@@ -524,34 +437,15 @@ class Main:Activity() {
         val visible=if(attachment==null)q else q+"\n\n↳ "+attachment.name
         if(!retryOf(messages,visible))append("user",visible) else {refresh();bottom()}
         if(trace!=null){trace.record(tr("Başlıyor…")+" · "+tr(modes[mode]!!));if(recent.length()>0)trace.record(tr("Sohbet geçmişi")+" · "+recent.length());if(memory.isNotBlank())trace.record(tr("Hafıza")+" · "+memory.lines().size);body.place(trace);trace.appear();bottom()}
-        val origin=id
-        if(project!=null){
-            running=active;workChat=id;liveTrace=trace;workProject=project.getString("id")
-            runCatching{startForegroundService(Intent(this,ProjectService::class.java).putExtra("work",origin))}.onFailure{notice("Android arka plan çalışmasına izin vermedi.")}
-        }
         val rounds=agent.optInt("rounds",9).coerceIn(3,12)
         thread {
             val result=runCatching{active.run(q,recent,prompt,document,attachment?.jpeg.orEmpty(),rounds)}
             runOnUiThread {
                 if(active.stopped)return@runOnUiThread
-                if(running===active){
-                    if(job!==active || isDestroyed){
-                        if(chats.contains(origin))runCatching{
-                            val saved=JSONObject(unlocked(chats.getString(origin,null)!!))
-                            val item=msg("assistant",result.getOrElse{tr("Proje işi kesildi. Son kaydedilen dosyaları kontrol et.")})
-                            enrich(item,trace,active.planner?.previewPath.orEmpty(),active.planner?.artifact.orEmpty())
-                            saved.getJSONArray("items").put(item)
-                            writeChat(origin,saved.put("updated",System.currentTimeMillis()))
-                        }.onFailure{if(!isDestroyed)notice("Sohbet kaydedilemedi.")}
-                        alert(tr(if(result.isSuccess)"Yanıt alındı" else "Yanıt alınamadı"),done=true)
-                        finishWork();return@runOnUiThread
-                    }
-                    finishWork()
-                }
                 if(job!==active || isDestroyed)return@runOnUiThread
                 job=null;trace?.let{body.removeView(it)};steps=null;refresh()
-                if(running==null){clearAlert();alert(tr(if(result.isSuccess)"Yanıt alındı" else "Yanıt alınamadı"),done=true)}
-                result.onSuccess {append("assistant",it,trace,active.planner?.previewPath.orEmpty(),active.planner?.artifact.orEmpty());if(!webOnly && project==null)rememberPreference(q);if(!conversation.active)submit.pulse();conversation.reply(it)}.onFailure {
+                clearAlert();alert(tr(if(result.isSuccess)"Yanıt alındı" else "Yanıt alınamadı"),done=true)
+                result.onSuccess {append("assistant",it,trace);if(!webOnly)rememberPreference(q);if(!conversation.active)submit.pulse();conversation.reply(it)}.onFailure {
                     conversation.failed()
                     if(trace!=null){status.text=tr("Yanıt alınamadı");status.visibility=View.VISIBLE}
                     val why=when(it){

@@ -264,6 +264,6 @@ class Conversation(private val a:Main) {
         ready=false;speaking=false;listening=false
         speech?.cancel();speech?.destroy();speech=null
         tts?.stop();tts?.shutdown();tts=null
-        if(a.job!=null && a.job!==a.running)a.stop()
+        if(a.job!=null)a.stop()
     }
 }

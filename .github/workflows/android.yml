@@ -26,5 +26,4 @@ jobs:
       - run: |
           python scripts/check_locales.py
           python -B tests/tool_test.py
-          python -B tests/preview_test.py
       - run: bash gradlew --no-daemon :app:assembleDebug

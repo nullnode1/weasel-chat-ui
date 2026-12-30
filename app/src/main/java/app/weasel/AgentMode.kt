@@ -17,7 +17,6 @@ fun JSONObject.configureAgent(web:Boolean, provider:String, model:String) {
     put("search", searchBackend(optString("search")))
     if(web) {
         if(optString("search")=="off") put("search","auto")
-        put("automation",false)
     }
 }
 

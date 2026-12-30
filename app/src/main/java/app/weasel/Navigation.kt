@@ -1,6 +1,7 @@
 package app.weasel
 
 import android.app.*
+import app.weasel.studio24.BuildConfig
 import android.content.Intent
 import android.net.Uri
 import android.view.*
@@ -44,7 +45,6 @@ fun Main.options(){
         choice("memory","Hafıza"){d.dismiss();memoryMenu()}
         choice("appearance","Tema",if(light)"Açık" else "Karanlık"){d.dismiss();themeMenu()}
         choice("bell","Canlı bildirimler",if(alertsEnabled())"Etkin" else "Kapalı"){d.dismiss();notificationMenu()}
-        serverRow(this)
         for((key,icon) in listOf("Model ve API" to "chip","Yanıtlar" to "chat","Diller" to "language","Deneyim" to "tune","Gizlilik" to "shield")){
             val hint=when(key){
                 "Model ve API"->settings.caption
@@ -55,18 +55,40 @@ fun Main.options(){
             }
             choice(icon,key,hint){d.dismiss();category(key)}
         }
-        choice("info","Info"){d.dismiss();info()}
-        place(label("WeaselUI   /   1.0",13,fog).apply{pad(12,14)})
+        choice("info","Hakkında","WeaselUI  ·  "+BuildConfig.VERSION_NAME){d.dismiss();info()}
     }
 }
 private fun Main.openLink(url:String){
     runCatching{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url)))}.onFailure{notice("İşlem gerçekleştirilemedi.")}
 }
 fun Main.info(){
-    panel("Info"){d->
-        place(label("An open-source chat UI inspired by Grok's mobile app",15,fog).apply{pad(12,10)})
-        choice("code","Repository","github.com/nullnode1/weasel-chat-ui"){d.dismiss();openLink("https://github.com/nullnode1/weasel-chat-ui")}
-        choice("user","Developer","github.com/nullnode1"){d.dismiss();openLink("https://github.com/nullnode1")}
+    panel("Hakkında"){d->
+        val card=column().apply{
+            background=box(dark,22)
+            gravity=Gravity.CENTER_HORIZONTAL
+            pad(18,20)
+        }
+        card.place(ImageView(this@info).apply{
+            setImageDrawable(applicationInfo.loadIcon(packageManager))
+        },64,64)
+        card.place(label("WeaselUI",23).apply{
+            typeface=Typeface.DEFAULT_BOLD
+            gravity=Gravity.CENTER
+            pad(0,6)
+        })
+        card.place(label("v"+BuildConfig.VERSION_NAME+"  ·  #"+BuildConfig.VERSION_CODE,13,fog).apply{
+            gravity=Gravity.CENTER
+        })
+        card.place(label("Kendi ajanlarını oluştur, sesli sohbet et ve internette araştırma yap.",15).apply{
+            gravity=Gravity.CENTER
+            setPadding(0,dp(14),0,0)
+        })
+        place(card)
+        place(Space(this@info),-1,14)
+        val repo="https://github.com/nullnode1/weasel-chat-ui"
+        choice("code","Kaynak kodu","nullnode1/weasel-chat-ui"){d.dismiss();openLink(repo)}
+        choice("user","Geliştirici","@nullnode1"){d.dismiss();openLink("https://github.com/nullnode1")}
+        choice("paper","Lisans","GNU GPL v3"){d.dismiss();openLink(repo+"/blob/main/LICENSE")}
     }
 }
 val efforts=listOf("Varsayılan","Düşük","Orta","Yüksek")
@@ -150,7 +172,7 @@ fun Main.report(items:JSONArray){
     if(items.length()==0)return notice("Sohbet boş.")
     exportOriginal(content=(0 until items.length()).joinToString("\n\n"){
         val m=items.getJSONObject(it)
-        (if(m.getString("role")=="user")"## Sen" else "## Weasel")+"\n\n"+m.getString("content")
+        (if(m.getString("role")=="user")"## Sen" else "## WeaselUI")+"\n\n"+m.getString("content")
     })
 }
 fun Main.pickMode(value:String){
@@ -178,9 +200,7 @@ fun Main.history(){
         val search=field("Sohbetlerde ara").apply{background=box(tone(0xff212121.toInt()),17)}
         place(search,-1,50);place(Space(this@history),-1,12)
         choice("edit","Yeni sohbet"){d.dismiss();open("")}
-        if(running!=null && workChat!=this@history.id)choice("layers","Çalışan projeye dön"){d.dismiss();open(workChat)}
         choice("bot","Ajanlar"){d.dismiss();agents()}
-        choice("folder","Projeler"){d.dismiss();projects()}
         val list=column()
         val scroll=ScrollView(this@history).apply{addView(list)}
         place(scroll,-1,0,1f)
@@ -201,7 +221,6 @@ fun Main.history(){
             val date=SimpleDateFormat("d MMMM",localeForUi())
             var last=""
             for((key,obj) in rows){
-                if(obj.optString("project").isNotBlank() && hasProject(obj.optString("project")))continue
                 val items=obj.optJSONArray("items")?:continue
                 val title=obj.optString("title").ifBlank{items.optJSONObject(0)?.optString("content").orEmpty().take(75)}
                 if(!title.contains(filter,true) && !items.toString().contains(filter,true))continue
@@ -219,7 +238,6 @@ fun Main.history(){
                     d.dismiss();history()
                 }
                 fun menu(){
-                    if(key==workChat)return notice("Proje üzerinde çalışılıyor.")
                     panel("Sohbet seçenekleri"){sheet->
                         choice("pin",if(pinned)"Sabitlemeyi kaldır" else "Sabitle"){
                             sheet.dismiss();obj.put("pinned",!pinned);change()

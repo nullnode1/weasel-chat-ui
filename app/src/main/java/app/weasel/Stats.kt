@@ -35,7 +35,7 @@ fun recordUsage(old:JSONObject,event:JSONObject,month:String=period()):JSONObjec
 }
 fun parseExport(raw:String):JSONArray {
     val text=raw.replace("\r\n","\n").trim()
-    val tags=Regex("(?m)^## (Sen|Weasel)[ \\t]*$").findAll(text).toList()
+    val tags=Regex("(?m)^## (Sen|WeaselUI|Weasel)[ \\t]*$").findAll(text).toList()
     require(tags.isNotEmpty() && tags.first().groupValues[1]=="Sen" && tags.size<=400)
     val items=JSONArray()
     for((i,t) in tags.withIndex()){

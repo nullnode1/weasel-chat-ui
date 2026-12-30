@@ -1,6 +1,6 @@
-# WeaselUI 1.0
+# WeaselUI
 
-WeaselUI is an agent-based chat, web research, and project workspace for Android. Connect a model or create an agent that only searches the web. Android 8.0 and above is supported on ARM64, ARMv7, and x86_64.
+WeaselUI is an agent-based chat and web research app for Android. Connect a model or create an agent that only searches the web. Android 8.0 and above is supported on ARM64, ARMv7, and x86_64.
 
 > **Who developed this app?**
 >
@@ -12,9 +12,9 @@ WeaselUI is an agent-based chat, web research, and project workspace for Android
 
 ## Screenshots
 
-| Chat | Chats and navigation | Agents | Projects |
-|:---:|:---:|:---:|:---:|
-| <img src="images/image_1.jpg" alt="WeaselUI chat screen" width="200"> | <img src="images/image_2.jpg" alt="WeaselUI chats and navigation" width="200"> | <img src="images/image_3.jpg" alt="WeaselUI agents screen" width="200"> | <img src="images/image_4.jpg" alt="WeaselUI projects screen" width="200"> |
+| Chat | Agents |
+|:---:|:---:|
+| <img src="images/image_1.jpg" alt="WeaselUI chat screen" width="200"> | <img src="images/image_3.jpg" alt="WeaselUI agents screen" width="200"> |
 
 ## Features
 
@@ -23,8 +23,6 @@ WeaselUI is an agent-based chat, web research, and project workspace for Android
 - **Direct data queries:** weather via Open-Meteo and reference exchange rates via Frankfurter.
 - **Web research tools:** page reading, news feeds, site search, Wikipedia, and source evaluation.
 - **Rich responses:** Markdown tables, code blocks with copy support, and voice chat with speech recognition and text-to-speech.
-- **Projects:** file explorer and editor, ZIP import/export, static-site preview on a local HTTP server, and build artifacts.
-- **Termux and Python:** run approved Termux commands and Python scripts with user confirmation.
 - **Usage tracking:** per-agent token usage and optional cost estimates based on prices you enter.
 - **Local memory:** short preferences stored on-device and shared with the selected model when relevant.
 - **Encrypted keys:** API keys are stored on-device through Android Keystore (Vault).
@@ -36,6 +34,8 @@ WeaselUI is an agent-based chat, web research, and project workspace for Android
 - **Build:** JDK 17, Python 3.11, Android SDK Platform 35, Build Tools 35.0.0, and internet access. Gradle Wrapper 8.10.2 is included in the project.
 
 ## Getting started
+
+**Upgrading from 1.0** — Version 1.0.2 uses a new signing key. Export your chats and project files before uninstalling 1.0. Removing the old app deletes its local data. The new version can import chat Markdown files, but the project workspace has been removed.
 
 1. Install the APK from GitHub Releases or [build from source](docs/BUILD.md).
 2. Open **Agents → Create agent** and enter a name. You can optionally choose a photo.
@@ -61,7 +61,6 @@ Run the automated Python checks:
 python -m pip install requests==2.34.2 beautifulsoup4==4.15.0
 python scripts/check_locales.py
 python -B tests/tool_test.py
-python -B tests/preview_test.py
 ```
 
 See [Building and signing](docs/BUILD.md) for release instructions and [Testing](docs/TESTING.md) for the JVM test suites and the on-device release checklist. The GitHub Actions workflow in `.github/workflows/android.yml` runs the locale check, Python tests, and a debug build.
@@ -71,14 +70,14 @@ See [Building and signing](docs/BUILD.md) for release instructions and [Testing]
 | Path | Contents |
 |---|---|
 | `app/src/main/java/app/weasel/` | Kotlin Android application |
-| `app/src/main/python/` | Embedded Python tools and preview server |
+| `app/src/main/python/` | Embedded Python tools |
 | `app/src/main/assets/` | Provider registry, site catalog, prompts, and locale files |
 | `docs/` | Documentation |
 | `images/` | Screenshots used in the README |
 | `scripts/` | Locale check and JVM test runner |
 | `tests/` | Kotlin and Python test programs |
 
-Application ID: `app.weasel.studio24` · Version: 1.0 (versionCode 17)
+Application ID: `app.weasel.studio24` · Version: 1.0.2 (versionCode 18)
 
 ## Documentation
 

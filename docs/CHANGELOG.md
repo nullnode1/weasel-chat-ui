@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.2
+
+- Removed the Projects workspace. Existing chats are available in history.
+- New agents start with model-less search disabled. Saved profiles keep their selection.
+- Updated the About screen with version details and links.
 
 - Provider and model fields no longer prefill default or example values; the user selects a provider and enters a model ID.
 - Completed missing translations across all 19 locale files.

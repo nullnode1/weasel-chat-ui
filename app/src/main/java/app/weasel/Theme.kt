@@ -26,7 +26,7 @@ fun Window.skin(){
     decorView.systemUiVisibility=if(light)View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
 }
 fun Main.themeMenu(){
-    if(job!=null || running!=null)return notice("Önce etkin yanıtı durdur.")
+    if(job!=null)return notice("Önce etkin yanıtı durdur.")
     panel("Tema"){d->
         for((value,name) in listOf(false to "Karanlık",true to "Açık")){
             choice(if(value)"sun" else "appearance",name,selected=light==value){
