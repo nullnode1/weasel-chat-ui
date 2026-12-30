@@ -5,3 +5,4 @@
 - [PDFBox Android](https://github.com/TomRoush/PdfBox-Android) and [Chaquopy](https://github.com/chaquo/chaquopy) — [Apache 2.0](../APACHE-LICENSE). Python and its dependencies are subject to their own license notices.
 - Weather and location data come from [Open-Meteo](https://open-meteo.com/) and [GeoNames](https://www.geonames.org/). Exchange-rate data is provided via [Frankfurter](https://frankfurter.dev/).
 - Other online services include Bing, Wikipedia, Tavily, and news publishers. Check each service's terms of use and quotas for your distribution purposes.
+- [AndroidSVG](https://github.com/BigBadaboom/androidsvg) 1.4 — [Apache 2.0](../APACHE-LICENSE).

@@ -7,7 +7,7 @@ import javax.crypto.*
 import javax.crypto.spec.GCMParameterSpec
 
 object Vault {
-    private fun key():SecretKey {
+    @Synchronized private fun key():SecretKey {
         val alias="weasel-v1"
         val ks=KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         return ks.getKey(alias,null) as? SecretKey ?: KeyGenerator.getInstance("AES","AndroidKeyStore").run {
@@ -15,6 +15,16 @@ object Vault {
                 .setBlockModes("GCM").setEncryptionPaddings("NoPadding").build())
             generateKey()
         }
+    }
+    fun encrypt(data:ByteArray):ByteArray {
+        val c=Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.ENCRYPT_MODE,key())
+        return c.iv+c.doFinal(data)
+    }
+    fun decrypt(data:ByteArray):ByteArray {
+        val c=Cipher.getInstance("AES/GCM/NoPadding")
+        c.init(Cipher.DECRYPT_MODE,key(),GCMParameterSpec(128,data,0,12))
+        return c.doFinal(data,12,data.size-12)
     }
     fun seal(s:String):String {
         if(s.isEmpty()) return ""

@@ -11,3 +11,5 @@ Please report security issues through the private vulnerability reporting featur
 - Protect exported Markdown files and keep backups before uninstalling the app.
 
 This release has not undergone an independent security audit.
+
+Calendar entries are encrypted locally using the same Android Keystore as chat data. Notification content may appear on the device according to Android privacy settings. When a chat request creates a reminder the chat and calendar keep separate records. In automatic web mode, illustrated queries can send a public topic to Wikimedia Commons. Manual scheduling works without a model for alarms and reminders. Scheduling in chat uses the selected model. Task notifications may show the agent, task, time and a response preview.

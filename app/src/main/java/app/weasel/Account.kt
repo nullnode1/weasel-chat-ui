@@ -51,7 +51,7 @@ fun Main.account(){
         choice("globe","Uygulama dili",languages[ui.getInt("locale",0)]){d.dismiss();languagePanel(true)}
         choice("chat","Yanıt dili",replyNames[ui.getInt("language",0)]){d.dismiss();languagePanel(false)}
         choice("usage","Kullanım"){d.dismiss();usage()}
-        choice("save","Sohbet içe aktar","Markdown (.md)"){d.dismiss();importPicker()}
+        choice("import_chat","Sohbet içe aktar","Markdown (.md)"){d.dismiss();importPicker()}
         choice("trash","Sohbetleri sil","${chats.all.size} sohbet"){d.dismiss();deletion()}
     }
 }
@@ -76,7 +76,7 @@ fun Main.deletion(){
                 place(label("Mesajlar ve ilgili taslaklar cihazdan silinir. Bu işlem geri alınamaz.",15,fog).apply{pad(10,14)})
                 choice("trash","Kalıcı olarak sil"){
                     val key=this@deletion.id
-                    stop();input.setText("");file=null
+                    stop();input.setText("");pending.clear()
                     val e=ui.edit()
                     if(all){
                         chats.edit().clear().apply()

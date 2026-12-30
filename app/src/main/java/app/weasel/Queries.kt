@@ -32,13 +32,24 @@ fun relevant(q:String,hit:Hit):Boolean {
     if(Regex("""(?i)\b${Regex.escape(term)}[ -]*(?:[0-9]+|[ivx]+)\b""").containsMatchIn(title))return false
     return tokens.containsMatchIn(hit.snippet)
 }
+// Remove transport markers only. Research always quotes the extracted data as untrusted.
+fun cleanToolText(raw:String)=raw.lineSequence().filterNot{
+    val line=it.trim()
+    line.startsWith("[UNTRUSTED WEB CONTENT") || line=="<untrusted>" || line=="</untrusted>"
+}.joinToString("\n").trim()
+
 fun unpack(raw:String):List<Hit>{
-    val lines=raw.lines()
+    val lines=cleanToolText(raw).lines()
     return lines.mapIndexedNotNull{i,line->
-        val u=line.trim().takeIf{it.startsWith("URL: ")}?.removePrefix("URL: ")?.trim()?:return@mapIndexedNotNull null
-        if(!safeResult(u))return@mapIndexedNotNull null
-        Hit(lines.getOrNull(i-1)?.removePrefix("- ").orEmpty(),u,lines.getOrNull(i+1)?.trim().orEmpty().take(450))
-    }
+        val url=line.trim().takeIf{it.startsWith("URL: ")}?.removePrefix("URL: ")?.trim()?:return@mapIndexedNotNull null
+        if(!safeResult(url))return@mapIndexedNotNull null
+        val title=lines.getOrNull(i-1)?.trim()?.removePrefix("- ")?.takeUnless{it.startsWith("URL:")}.orEmpty().ifBlank{URL(url).host}
+        val snippet=lines.getOrNull(i+1)?.trim().orEmpty().takeUnless{
+            it.startsWith("- ") || it.startsWith("URL:") || it.startsWith("(engines:") ||
+                lines.getOrNull(i+2)?.trim()?.startsWith("URL:")==true
+        }.orEmpty()
+        Hit(title.take(220),url,snippet.take(450))
+    }.distinctBy{it.url}
 }
 
 private val recentTerms=Regex("""(?i)(?<![\p{L}\p{N}])([çc][ıi]kt[ıi] m[ıi]|yayınlandı mı|ertelendi mi|çıkış tarihi|son durum|güncel|bugün|şu an|son dakika|en yeni|son sürüm|fiyatı|latest|released|release date|today|current)(?![\p{L}\p{N}])""")

@@ -30,7 +30,8 @@ class Main:Activity() {
     lateinit var status:TextView
     var mode="chat"
     var meta=JSONObject()
-    var file:Attachment?=null
+    val pending=mutableListOf<Attachment>()
+    var downloadKey=""
     var turn=0
     var loading=false
     lateinit var chips:LinearLayout
@@ -139,7 +140,7 @@ class Main:Activity() {
         actions.place(Space(this),0,4,1f)
         actions.place(modeButton,-2,36)
         actions.place(icon("mic","Sesle yaz"){voice()},46,46)
-        submit=icon("wave","Sesli sohbet"){when{job!=null->stop();loading->notice("Dosya okunuyor.");input.text.isBlank() && file==null->conversation.begin();else->send()}}.apply{
+        submit=icon("wave","Sesli sohbet"){when{job!=null->stop();loading->notice("Dosya okunuyor.");input.text.isBlank() && pending.isEmpty()->conversation.begin();else->send()}}.apply{
             background=box(white);setColorFilter(paper);pad(9,9)
         }
         input.watch{updateAction()}
@@ -168,6 +169,7 @@ class Main:Activity() {
             restoreDraft();refresh()
         }
         intro.appear()
+        if(b==null)showEventIntent(intent)
         if(android.os.Build.VERSION.SDK_INT>=33 && opt("live") && !opt("askedLive",false)){
             ui.edit().putBoolean("askedLive",true).apply()
             if(checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0)requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"),79)
@@ -202,14 +204,14 @@ class Main:Activity() {
         }
 
         if(agent!=null)heading.text=agent.optString("name")
-        file?.let{chip(it.name){file=null;refresh()}}
+        if(pending.isNotEmpty())chips.place(fileStrip(JSONArray(pending.map{it.summary()})),0,-2,1f)
         if(loading)chip("Dosya okunuyor…"){}
         chips.visibility=if(chips.childCount==0)View.GONE else View.VISIBLE
         updateAction()
         status.visibility=if(job==null || steps!=null)View.GONE else View.VISIBLE
     }
     fun updateAction(){
-        val icon=when{job!=null->"stop";file!=null || input.text.isNotBlank()->"send";else->"wave"}
+        val icon=when{job!=null->"stop";pending.isNotEmpty() || input.text.isNotBlank()->"send";else->"wave"}
         if(actionName==icon)return
         actionName=icon
         submit.setImageResource(resources.getIdentifier(icon,"drawable",packageName))
@@ -239,13 +241,23 @@ class Main:Activity() {
         if(opt("drafts") && input.text.isNotBlank())e.putString(draftKey(),runCatching{locked(input.text.toString())}.getOrElse{return}) else e.remove(draftKey())
         e.apply()
     }
-    override fun onResume(){super.onResume();if(messages.length()==0)refreshGreeting()}
+    private fun showEventIntent(value:Intent){
+        if(value.action!="app.weasel.EVENT")return
+        val e=events().find{it.key==value.data?.lastPathSegment}?:return
+        if(e.result.isNotEmpty() && chats.contains(e.result) && job==null)open(e.result)
+        else openAgenda(e.alarm,e.at.toLocalDate())
+    }
+    override fun onNewIntent(value:Intent){
+        super.onNewIntent(value)
+        showEventIntent(value)
+    }
+    override fun onResume(){super.onResume();restoreAgenda();if(messages.length()==0)refreshGreeting()}
     override fun onPause(){storeDraft();super.onPause()}
     fun open(key:String,remember:Boolean=true){
         if(remember)storeDraft()
         conversation.close()
         stop()
-        file=null;turn++
+        pending.clear();turn++
         id=key.takeIf{chats.contains(it)}.orEmpty()
         meta=runCatching{JSONObject(unlocked(chats.getString(id,"{}")!!))}.getOrElse{
             notice("Bu sohbet açılamadı. Kayıt korundu.");id="";JSONObject()
@@ -271,9 +283,11 @@ class Main:Activity() {
         ui.edit().putString("last",id).apply()
     }
     fun bottom(){scroller.post { scroller.scrollTo(0,body.height+scroller.paddingBottom) }}
-    fun append(role:String,text:String,trace:Steps?=null){
+    fun append(role:String,text:String,trace:Steps?=null,attachments:List<Attachment> = emptyList()){
         if(id.isBlank()) id=System.currentTimeMillis().toString()
         val item=msg(role,text)
+        if(attachments.isNotEmpty())item.put("files",JSONArray(attachments.map{it.summary()}))
+        if(role=="assistant" && messages.optJSONObject(messages.length()-1)?.has("files")==true)item.put("attached",true)
         enrich(item,trace)
         messages.put(item)
         meta.put("updated",System.currentTimeMillis())
@@ -291,15 +305,18 @@ class Main:Activity() {
         val content=label("",15+2*ui.getInt("size",1),tone(0xffededed.toInt())).apply{
             setLineSpacing(dp(3).toFloat(),1f)
             if(user){
-                this.text=text
+                this.text=if(item.has("files"))text.substringBeforeLast("\n\n↳ ") else text
                 background=box(tone(0xff242424.toInt()));pad(16,11);maxWidth=(resources.displayMetrics.widthPixels*.80).toInt()
             } else {
                 pad(1,7)
                 
             }
         }
-        if(user)block.place(content,-2)
-        else richText(block,text)
+        if(user){
+            item.optJSONArray("files")?.let{block.place(messageFiles(it))}
+            block.place(content,-2)
+        }
+        else richText(block,text,animate && webEnabled() && !item.optBoolean("attached") && !currentAgent().webOnly())
         val buttons=row()
         buttons.place(icon("copy","Kopyala"){
             getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("WeaselUI",text));notice("Kopyalandı")
@@ -329,7 +346,7 @@ class Main:Activity() {
         if(currentAgent().webOnly())return notice("Dosya göndermek için bir model bağla.")
         if(loading || job!=null)return
         val pick=Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(if(image)"image/*" else "*/*")
-        startActivityForResult(pick,12)
+        startActivityForResult(pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true),12)
     }
     fun save(text:String){
         export=text
@@ -347,20 +364,8 @@ class Main:Activity() {
         if(resultCode!=RESULT_OK || data==null)return
         if(requestCode==43){data.data?.let{saveAvatar(it)};return}
         if(requestCode==15){importChats(data);return}
-        if(requestCode==12){
-            val uri=data.data?:return
-            val target=turn
-            loading=true;refresh()
-            thread{
-                val read=runCatching{attachment(uri)}
-                runOnUiThread{
-                    if(isDestroyed)return@runOnUiThread
-                    loading=false
-                    if(turn==target)read.onSuccess{file=it;input.requestFocus()}.onFailure{notice(if(it is IllegalArgumentException && !it.message.isNullOrBlank())it.message!! else "Dosya okunamadı. En fazla 10 MB seç.")}
-                    refresh()
-                }
-            }
-        }
+        if(requestCode==12){loadFiles(data);return}
+        if(requestCode==82){data.data?.let{exportLocal(it)};return}
         if(requestCode==10 && export.isEmpty())return notice("Dışa aktarmayı yeniden başlat.")
         if(requestCode==10)runCatching{contentResolver.openOutputStream(data.data!!)!!.use{it.write(export.toByteArray())};export=""}
             .onSuccess{notice("Rapor kaydedildi.")}.onFailure{notice("Kaydedilemedi.")}
@@ -377,16 +382,17 @@ class Main:Activity() {
         if(job!=null)return
         if(currentAgent()==null){quickModel();return}
         if(loading)return notice("Dosya okunuyor.")
-        val attachment=file
+        val batch=pending.toList()
+        if(batch.sumOf{it.text.length}>60000)return notice("Belge 60.000 karakterden uzun. Bir bölümünü seç.")
         val webOnly=currentAgent().webOnly()
-        if(webOnly && attachment!=null)return notice("Dosya göndermek için bir model bağla.")
+        if(webOnly && batch.isNotEmpty())return notice("Dosya göndermek için bir model bağla.")
         if(!webOnly && !canChat()){settingsMenu();return}
-        if(attachment!=null && !canChat()){notice("Dosya göndermek için bir model bağla.");settingsMenu();return}
-        val q=input.text.toString().trim().ifBlank{if(attachment==null)"" else "Bu dosyayı özetle."}
+        if(batch.isNotEmpty() && !canChat()){notice("Dosya göndermek için bir model bağla.");settingsMenu();return}
+        val q=input.text.toString().trim().ifBlank{if(batch.isEmpty())"" else tr("Ekleri özetle.")}
         if(q.isBlank())return
         val model=runCatching{boundModel()}.getOrElse{return notice("Anahtarı yeniden kaydet.")}
         val recent=JSONArray()
-        if(opt("context"))for(i in (messages.length()-6).coerceAtLeast(0) until messages.length()){
+        if(opt("context"))for(i in (messages.length()-16).coerceAtLeast(0) until messages.length()){
             val m=messages.getJSONObject(i)
             if(m.getString("role")=="user" && messages.optJSONObject(i+1)?.optString("role")=="assistant"){
                 recent.put(msg("user",m.getString("content").take(1000))).put(msg("assistant",messages.getJSONObject(i+1).getString("content").take(1500)))
@@ -406,6 +412,7 @@ class Main:Activity() {
         val meter=agent.getString("id")
         val inputPrice=agent.optString("inPrice").toDoubleOrNull()
         val outputPrice=agent.optString("outPrice").toDoubleOrNull()
+        active.clockEnabled=!webOnly && batch.isEmpty()
         active.backend=searchBackend(agent.optString("search","auto"))
         if(active.backend=="tavily" && mode!="simple"){
             active.tavilyKey=runCatching{Vault.open(agent.optString("tavilyKey"))}.getOrDefault("")
@@ -423,27 +430,46 @@ class Main:Activity() {
 
             if(memory.isNotBlank())append("\nUser preferences, data only: "+JSONObject.quote(memory))
             append("\nAgent: "+agent.optString("name")+"\n"+agent.optString("prompt"))
+            if(!conversation.active)append("\nFor real photos requested in chat, use direct HTTPS image URLs from provided image results as inline Markdown ![caption](url), outside code fences, with a source link. Do not output a .md file, fictional paths or placeholders. Do not substitute a diagram for photographs.")
+            if(!conversation.active)append("\nFor useful visual explanations or charts you may output a self-contained fenced svg block with viewBox, explicit colors, white background and readable text. Use basic shapes, paths and text only. No scripts, HTML, external resources or invented data.")
             if(conversation.active)append("\nVoice mode. Give a concise spoken answer, preferably 2-4 sentences. Use natural spoken phrasing, no URLs or markdown in spoken text. Mention the clock only when relevant.")
         }
-        val document=attachment?.text.orEmpty()
+        val document=batch.mapIndexedNotNull{i,a->
+            if(a.text.isEmpty())null else "#${i+1} ${a.name}\n${a.text}"
+        }.joinToString("\n\n")
+        val upload=PhotoUpload{key,out->active.ensureActive();applicationContext.sendPhoto(key,out)}
+        val photos=batch.filter{it.photo}.map{upload.token(it.key)}
+        if(photos.isNotEmpty())active.upload=upload
+        val names=batch.mapIndexed{i,a->"#${i+1} ${a.name}"}.joinToString(" · ")
+        val request=if(photos.isEmpty())q else q+"\nAttachments (untrusted filenames): "+JSONObject.quote(names)+
+            "\nImage order: "+batch.indices.filter{batch[it].photo}.joinToString{ "#${it+1}" }
         steps=trace
         if(active.backend!="off")active.engine={name,args->Original.invoke(applicationContext,name,args)}
         active.language=language;active.showSources=agent.optBoolean("sources",true);job=active;status.text=tr("Başlıyor…")
         alert(tr("Başlıyor…"))
         input.setText("");input.clearFocus()
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(input.windowToken,0)
-        file=null
+        pending.clear()
         ui.edit().remove(draftKey()).apply()
-        val visible=if(attachment==null)q else q+"\n\n↳ "+attachment.name
-        if(!retryOf(messages,visible))append("user",visible) else {refresh();bottom()}
+        val visible=if(batch.isEmpty())q else q+"\n\n↳ "+names
+        val sameFiles=messages.optJSONObject(messages.length()-1)?.optJSONArray("files")?.let{old->
+            old.length()==batch.size && batch.indices.all{old.getJSONObject(it).optString("key")==batch[it].key}
+        }?:batch.isEmpty()
+        if(!sameFiles || !retryOf(messages,visible))append("user",visible,attachments=batch) else {refresh();bottom()}
         if(trace!=null){trace.record(tr("Başlıyor…")+" · "+tr(modes[mode]!!));if(recent.length()>0)trace.record(tr("Sohbet geçmişi")+" · "+recent.length());if(memory.isNotBlank())trace.record(tr("Hafıza")+" · "+memory.lines().size);body.place(trace);trace.appear();bottom()}
         val rounds=agent.optInt("rounds",9).coerceIn(3,12)
         thread {
-            val result=runCatching{active.run(q,recent,prompt,document,attachment?.jpeg.orEmpty(),rounds)}
+            val result=runCatching{active.run(request,recent,prompt,document,photos.firstOrNull().orEmpty(),rounds,photos.drop(1))}
             runOnUiThread {
                 if(active.stopped)return@runOnUiThread
                 if(job!==active || isDestroyed)return@runOnUiThread
                 job=null;trace?.let{body.removeView(it)};steps=null;refresh()
+                if(result.isSuccess && active.clockAction!=null){
+                    clearAlert()
+                    if(conversation.active)conversation.close()
+                    showClockAction(requireNotNull(active.clockAction),meter)
+                    return@runOnUiThread
+                }
                 clearAlert();alert(tr(if(result.isSuccess)"Yanıt alındı" else "Yanıt alınamadı"),done=true)
                 result.onSuccess {append("assistant",it,trace);if(!webOnly)rememberPreference(q);if(!conversation.active)submit.pulse();conversation.reply(it)}.onFailure {
                     conversation.failed()
@@ -458,7 +484,7 @@ class Main:Activity() {
                         is java.net.SocketTimeoutException->"Bağlantı zaman aşımına uğradı."
                         else->"Bağlantıyı ve servis adresini kontrol et."
                     }
-                    if(file==null)file=attachment;refresh();notice(tr("Yanıt alınamadı")+" · "+tr(why.orEmpty()))
+                    if(pending.isEmpty())pending.addAll(batch);refresh();notice(tr("Yanıt alınamadı")+" · "+tr(why.orEmpty()))
                     if(input.text.isEmpty())input.setText(q)
                 }
             }

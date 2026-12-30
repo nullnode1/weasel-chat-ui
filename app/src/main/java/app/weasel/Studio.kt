@@ -28,7 +28,7 @@ fun Main.selectEntry(kind:String,key:String){
     meta.put(kind,key)
     persist();refresh()
 }
-private fun Main.page(title:String,back:(()->Unit)?=null,createKind:String?=null,build:LinearLayout.(Dialog)->Unit){
+internal fun Main.page(title:String,back:(()->Unit)?=null,createKind:String?=null,toolbar:(LinearLayout.(Dialog)->Unit)?=null,build:LinearLayout.(Dialog)->Unit){
     val screen=Dialog(this,dialogSkin)
     if(opt("shield",false))screen.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     val frame=column().apply{setBackgroundColor(paper);pad(16,8)}
@@ -51,6 +51,7 @@ private fun Main.page(title:String,back:(()->Unit)?=null,createKind:String?=null
         frame.place(Space(this),-1,12)
         frame.place(action)
     }
+    toolbar?.invoke(frame,screen)
     val content=column().apply{pad(0,14)}
     content.build(screen)
     frame.place(ScrollView(this).apply{addView(content);isVerticalScrollBarEnabled=false},-1,0,1f)

@@ -18,6 +18,9 @@ WeaselUI is an agent-based chat and web research app for Android. Connect a mode
 
 ## Features
 
+- **Library:** encrypted local originals, searchable files, multi-select and photo previews.
+- **Diagrams:** inline SVG charts with a source toggle and copy button.
+
 - **Agents and chat:** create multiple agents, each with its own name, photo, system prompt, model provider, and model ID.
 - **Model-less web agent:** search with Automatic, Bing, Wikipedia, or Tavily without connecting a chat model.
 - **Direct data queries:** weather via Open-Meteo and reference exchange rates via Frankfurter.
@@ -77,7 +80,7 @@ See [Building and signing](docs/BUILD.md) for release instructions and [Testing]
 | `scripts/` | Locale check and JVM test runner |
 | `tests/` | Kotlin and Python test programs |
 
-Application ID: `app.weasel.studio24` · Version: 1.0.2 (versionCode 18)
+Application ID: `app.weasel.studio24` · Version: 1.0.2 (versionCode 24)
 
 ## Documentation
 

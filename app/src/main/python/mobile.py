@@ -60,3 +60,22 @@ def render(name,payload):
     finally:
         module.safe_write_report=previous
     return content[0] if content else ""
+
+def markdown_image(url):
+    """Fetch only bounded public HTTPS images, without chat credentials."""
+    if len(url) > 2048 or not url.startswith("https://") or not security.is_safe_url(url)[0]:
+        return b""
+    result = common._request_following_safe_redirects("GET", url, {
+            "User-Agent": "WeaselUI/1.0.2", "Accept": "image/*"
+    }, None, 7, max_hops=3)
+    if result is None:
+        return b""
+    with result as response:
+        if response.status_code != 200:
+            return b""
+        mime = response.headers.get("Content-Type", "").split(";")[0].lower().strip()
+        if mime not in ("image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml", "image/bmp"):
+            return b""
+        limit = 160000 if mime == "image/svg+xml" else 6 * 1024 * 1024
+        data = response.raw.read(limit + 1, decode_content=True)
+        return data if len(data) <= limit else b""

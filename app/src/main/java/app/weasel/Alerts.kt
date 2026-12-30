@@ -17,7 +17,7 @@ fun Main.alertsEnabled()=opt("live",true) && manager.areNotificationsEnabled() &
 
 fun Main.notificationMenu(){
     panel("Canlı bildirimler"){d->
-        place(label("Bildirimde yalnızca işlem türü ve ilerleme gösterilir.",14,fog).apply{pad(12,8)})
+        place(label("",14,fog).apply{text=tr("Canlı bildirimler")+" · "+tr("Ajan görevi")+" · "+tr("Yanıtlar")}.apply{pad(12,8)})
         choice("bell","Etkin",selected=alertsEnabled()){
             d.dismiss()
             if(Build.VERSION.SDK_INT>=33 && checkSelfPermission(POST)!=0){

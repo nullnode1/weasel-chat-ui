@@ -149,9 +149,10 @@ fun Main.category(keyName:String){
 fun Main.toolsMenu(){
     panel("Ekle"){d->
         if(!currentAgent().webOnly()){
-            place(label("Gönderdiğinde ekin içeriği seçili modele iletilir. Her mesaj için tek dosya, en fazla 10 MB.",13,fog).apply{pad(12,8)})
-            choice("paper","Dosya yükle","PDF, DOCX, metin veya kod"){d.dismiss();pickFile(false)}
-            choice("layers","Görsel yükle","Görsel destekli model gerektirir"){d.dismiss();pickFile(true)}
+            place(label("Görsel kotası yok. Diğer dosyalar en fazla 6 adet ve dosya başına 10 MB. Model sınırları geçerlidir.",13,fog).apply{pad(12,8)})
+            choice("book","Kütüphane"){d.dismiss();libraryPanel()}
+            choice("paper","Dosya yükle","ZIP · PDF · DOCX · SVG · TXT"){d.dismiss();pickFile(false)}
+            choice("gallery","Görsel yükle","Görsel destekli model gerektirir"){d.dismiss();pickFile(true)}
         }
         if(webEnabled())choice("lens","Web sayfasını kaydet","Sayfanın metnini Markdown olarak al"){
             d.dismiss();panel("Sayfayı kaydet"){sheet->
@@ -163,7 +164,7 @@ fun Main.toolsMenu(){
                 }
             }
         }
-        choice("layers","Sohbet içe aktar","Markdown (.md)"){d.dismiss();importPicker()}
+        choice("import_chat","Sohbet içe aktar","Markdown (.md)"){d.dismiss();importPicker()}
         choice("save","Sohbeti dışa aktar","Markdown belgesi"){d.dismiss();report(messages)}
         choice("edit","Yeni sohbet"){d.dismiss();open("")}
     }
@@ -199,10 +200,16 @@ fun Main.history(){
     panel("WeaselUI",true){d->
         val search=field("Sohbetlerde ara").apply{background=box(tone(0xff212121.toInt()),17)}
         place(search,-1,50);place(Space(this@history),-1,12)
-        choice("edit","Yeni sohbet"){d.dismiss();open("")}
-        choice("bot","Ajanlar"){d.dismiss();agents()}
+        val menuItems=column()
+        menuItems.choice("edit","Yeni sohbet"){d.dismiss();open("")}
+        menuItems.choice("bot","Ajanlar"){d.dismiss();agents()}
+        menuItems.choice("book","Kütüphane"){d.dismiss();libraryPanel()}
+        menuItems.choice("calendar","Takvim"){d.dismiss();openAgenda()}
+        menuItems.choice("alarm","Alarm"){d.dismiss();openAgenda(true)}
+        menuItems.choice("stopwatch","Kronometre"){d.dismiss();openWatch()}
         val list=column()
-        val scroll=ScrollView(this@history).apply{addView(list)}
+        val content=column().apply{place(menuItems);place(list)}
+        val scroll=ScrollView(this@history).apply{addView(content)}
         place(scroll,-1,0,1f)
         val accountRow=row().apply{pad(10,10);tap{d.dismiss();account()}}
         accountRow.place(accountAvatar(18),42,42)
@@ -273,6 +280,9 @@ fun Main.history(){
             }
             if(list.childCount==0)list.place(label(if(filter.isBlank())"Henüz sohbet yok" else "Sonuç bulunamadı",15,fog).apply{pad(12,20)})
         }
-        search.watch{draw(it)};draw("")
+        search.watch{
+            menuItems.visibility=if(it.isBlank())View.VISIBLE else View.GONE
+            draw(it);scroll.scrollTo(0,0)
+        };draw("")
     }
 }

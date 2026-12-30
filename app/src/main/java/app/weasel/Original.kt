@@ -9,13 +9,20 @@ import java.io.File
 // Android owns lifecycle and secrets. The adapter receives only a tool and its arguments.
 object Original {
     private var module:PyObject?=null
-    @Synchronized fun invoke(ctx:Context,name:String,args:JSONObject):String{
+    @Synchronized private fun adapter(ctx:Context):PyObject{
         if(module==null){
             if(!Python.isStarted())Python.start(AndroidPlatform(ctx.applicationContext))
             val m=Python.getInstance().getModule("mobile")
             m.callAttr("configure",ctx.assets.open("sites.json").bufferedReader().use{it.readText()},File(ctx.cacheDir,"reports").path)
             module=m
         }
-        return module!!.callAttr(if(name=="snapshot_page" || name=="save_report")"render" else "execute",name,args.toString()).toString()
+        return module!!
+    }
+    fun image(ctx:Context,url:String):ByteArray{
+        require(safeResult(url))
+        return adapter(ctx).callAttr("markdown_image",url).toJava(ByteArray::class.java)
+    }
+    @Synchronized fun invoke(ctx:Context,name:String,args:JSONObject):String{
+        return adapter(ctx).callAttr(if(name=="snapshot_page" || name=="save_report")"render" else "execute",name,args.toString()).toString()
     }
 }

@@ -1,6 +1,28 @@
 # Changelog
 
-## 1.0.2
+## 1.0.2 · build 24
+
+- Removed fixed raster image upload quotas in the picker and library. Stream encrypted storage and model uploads.
+
+
+## 1.0.2 · build 23
+
+- Replaced chat keyword matching with agent scheduling tools. Kept manual calendar, alarm and stopwatch controls.
+- Added localized task instructions, progress notifications and result previews.
+
+## 1.0.2 · build 22
+
+- Schedule a single agent task from Calendar or Turkish chat commands. Store the response in a separate conversation.
+- Carry the active topic into image requests and short follow-ups.
+
+## 1.0.2 · build 21
+
+- Added calendar reminders, one-time alarms, stopwatch laps and Turkish scheduling commands.
+- Updated library cards and icons, SVG and Markdown image rendering, and web tool parsing.
+- Added a searchable local library, multi-file attachments, image previews, ZIP summaries and static SVG diagrams.
+- Fixed mixed requests losing document text when images are attached.
+
+## 1.0.2 · build 18
 
 - Removed the Projects workspace. Existing chats are available in history.
 - New agents start with model-less search disabled. Saved profiles keep their selection.

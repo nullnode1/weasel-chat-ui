@@ -59,3 +59,21 @@ for engine in ("bing",):
     result=web_search.run(dict(query="sample",engine=engine))
     assert "anomaly" in result, result
 print("Verification and link checks OK")
+
+# Image previews accept public URLs and recognized image MIME types only.
+assert m.markdown_image("https://127.0.0.1/photo.png")==b""
+assert m.markdown_image("file:///tmp/image.png")==b""
+from unittest.mock import patch, MagicMock
+with patch.object(m.security, "is_safe_url", return_value=(True,"")), patch.object(m.common,"_request_following_safe_redirects") as fetch:
+    response=MagicMock()
+    fetch.return_value.__enter__.return_value=response
+    response.status_code=200
+    response.headers={"Content-Type":"image/png"}
+    response.raw.read.return_value=b"PNG test bytes"
+    assert m.markdown_image("https://example.org/photo.png")==b"PNG test bytes"
+    response.headers={"Content-Type":"text/html"}
+    assert m.markdown_image("https://example.org/photo.png")==b""
+    response.headers={"Content-Type":"image/svg+xml"}
+    response.raw.read.return_value=b"x"*160001
+    assert m.markdown_image("https://example.org/chart.svg")==b""
+print("Remote image policy, content type and size checks OK")

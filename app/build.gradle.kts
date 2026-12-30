@@ -13,7 +13,7 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         minSdk = 26
         targetSdk = 34
-        versionCode = 18
+        versionCode = 24
         versionName = "1.0.2"
     }
     compileOptions {
@@ -23,6 +23,7 @@ android {
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8) } }
 dependencies {
+    implementation("com.caverock:androidsvg-aar:1.4")
     listOf("commonmark","commonmark-ext-gfm-tables","commonmark-ext-gfm-strikethrough","commonmark-ext-task-list-items").forEach { implementation("org.commonmark:$it:0.24.0") }
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("org.jsoup:jsoup:1.18.3")
